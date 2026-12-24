@@ -183,6 +183,10 @@ input,select{font:inherit;color:inherit}
 .slotsel{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
 .slotsel select{background:#ecebe7;border:0;border-radius:12px;padding:12px 14px;font-size:15px;width:196px}
 .slots{display:flex;gap:8px;flex-wrap:wrap}
+.mkx{display:block;background:#fff;border-radius:16px;padding:12px}.mkx .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mxno{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:13px;margin-top:8px}.mxno input{width:auto!important;height:auto!important}
+.mxl{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:11px 12px;margin-top:8px;font-size:13px}.mxl b{display:block;font-size:14px}.mxl small{color:var(--ink2)}.mxl button{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#ecebe7;font-size:16px;flex:none}
+.mke{background:#fff;border-radius:16px;padding:12px;margin-top:10px}.mke .g2{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.mkx input[type=text],.mkx input[type=date]{background:#ecebe7;height:40px}.mke label{font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:4px;min-width:0}.mke input,.mke select{border:0;border-radius:10px;background:#ecebe7;height:38px;padding:0 10px;font-size:14px;min-width:0;width:100%;box-sizing:border-box}.mke .row2{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.mke .row2 button{font-size:13px;color:#b5485a}
+.mxban{background:#fbe6d4;border-radius:14px;padding:11px 13px;margin:0 0 12px;font-size:13px;line-height:1.4}.mxban b{display:block;font-size:14px;margin-bottom:2px}.mxban p{margin:4px 0 0}
 .adr.bad{box-shadow:inset 0 0 0 1.5px #b5485a}.adrf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adrf .w{grid-column:1/-1}.adrf .adr{min-width:0}.adr{width:100%;box-sizing:border-box;border:0;border-radius:14px;background:#ecebe7;padding:14px;font-size:15px}
 .inbq{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.inbq p{width:100%;margin:0 0 2px;font-size:12.5px;color:var(--ink2)}
 .inbq button{display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 6px 6px 10px;font-size:13px}.inbq i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
@@ -523,6 +527,7 @@ input,select{font:inherit;color:inherit}
   <button data-tab="gestion:1" data-mg="1"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Compta</button>
   <button data-tab="gestion:2" data-mg="2"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Commandes</button>
   <button data-tab="gestion:3" data-mg="3"><svg viewBox="0 0 24 24"><path d="M12 20v-8M12 12c0-4 2-6 5-7 0 4-2 6-5 7zM12 12c0-4-2-6-5-7 0 4 2 6 5 7z"/></svg>Dispo</button>
+  <button data-tab="gestion:4" data-mg="4"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Marchés</button>
   <button data-role="client"><svg viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></svg>Côté client</button>
  </nav>
  <div class="toast" id="toast"></div>
@@ -594,7 +599,7 @@ input,select{font:inherit;color:inherit}
  <div class="top"><span class="ic"></span><span class="k">Marchés</span><button class="ic" data-go="composition:2">%BAG%</button></div>
  <h1 class="h1">Agenda des marchés</h1>
  <p class="sub">Retrouve Mimi sur les marchés cette semaine. Touche un marché pour voir le stand.</p>
- <div class="week" id="week"></div>
+ <div id="mxBan"></div><div class="week" id="week"></div>
  <div class="agl" id="agenda"></div>
  <div class="atl"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" style="flex:none;color:var(--ink)"><path d="M9 22 24 9l15 13v17H9zM17 39V26a7 7 0 0 1 14 0v13"/></svg><span><b>Retrait à l’atelier</b>Lourdes, tous les après-midi à partir de 15 h.</span></div>
 </section>
@@ -732,6 +737,22 @@ input,select{font:inherit;color:inherit}
  <p class="sub" id="dSub">Touche une fleur pour modifier son stock, son prix et ses couleurs.</p>
  <div class="fls" id="fls"></div><div class="fls" id="pls" style="display:none"></div>
  <div class="edit" style="margin:4px 0 8px" id="editBox"><b id="eName">Renoncule</b><div class="g2"><label>Stock<input id="eStock" type="number" min="0"></label><label>Prix en €<input id="ePrice" type="number" min="0" step="0.5"></label></div><div class="etog"><span>Disponible cette semaine</span><button class="sw-t" id="eOn" aria-label="disponible"></button></div><div style="font-size:13px;margin-top:12px">Couleurs disponibles <small style="color:var(--ink2)">(touche pour activer ou retirer)</small></div><div class="ecols" id="eCols"></div><button class="cta" id="eSave" style="position:static;margin-top:14px;height:50px"><span>Enregistrer</span><span>→</span></button></div>
+</section>
+<section class="scr" data-g="gestion" data-p="4">
+ <div class="top"><span class="ic"></span><span class="k">Espace Mimi</span><span class="ic"></span></div>
+ <div class="mband"><span>Espace privé de Mimi</span><button data-role="client">Voir côté client</button></div>
+ <h1 class="h1">Mes marchés</h1>
+ <p class="sec" style="margin-top:4px">Changement pour un jour précis</p>
+ <p class="sub" style="margin-top:0">Un jour tu es sur un autre marché ? Indique-le ici, les clientes le verront dans l’agenda.</p>
+ <div class="tgf on mkx" id="mxForm"><div class="g2"><label>Date<input id="mxDate" type="date"></label><label>Horaires<input id="mxHrs" type="text" placeholder="8 h – 12 h"></label></div>
+ <div class="g2"><label>Ville<input id="mxTown" type="text" placeholder="Ex : Tarbes"></label><label>Lieu<input id="mxPlace" type="text" placeholder="Ex : Halle Marcadieu"></label></div>
+ <label class="mxno"><input type="checkbox" id="mxOff"> Pas de marché ce jour-là</label>
+ <button class="cta" id="mxOk" style="position:static;margin-top:10px;height:48px"><span>Ajouter le changement</span><span>→</span></button></div>
+ <div id="mxList"></div>
+ <p class="sec" style="margin-top:22px">Mes marchés de chaque semaine</p>
+ <p class="sub" style="margin-top:0">Modifie le jour, la ville, le lieu ou les horaires d’un marché habituel.</p>
+ <div id="mkEd"></div>
+ <button class="addexp" id="mkAdd"><span style="font-size:20px">+</span> Ajouter un marché habituel</button>
 </section>
 </template>
 <script>
@@ -973,7 +994,7 @@ function render(t,p,dir){const key=t+':'+p;const sc=$(`.scr[data-g="${t}"][data-
  const tg=tabOf(t,p);$$('#gtab button').forEach(b=>b.classList.toggle('on',+b.dataset.tg===tg));
  $$('#mtab button').forEach(b=>b.classList.toggle('on',isM&&+b.dataset.mg===+p));
  $('#gtab').classList.toggle('hide',isM||sc.classList.contains('notab'));$('#mtab').classList.toggle('hide',!isM);closeSheet();
- if(t==='composition'&&p==1)drawBq();if(t==='gestion'&&p==2)mDem();if(t==='mesure')drawMes();if(t==='suivi')suivi();if(t==='espace')espace();fitFz();if(keep)requestAnimationFrame(()=>sc.scrollTop=SCR[key])}
+ if(t==='composition'&&p==1)drawBq();if(t==='gestion'&&p==2)mDem();if(t==='gestion'&&p==4)mkEd();if(t==='mesure')drawMes();if(t==='suivi')suivi();if(t==='espace')espace();fitFz();if(keep)requestAnimationFrame(()=>sc.scrollTop=SCR[key])}
 function go(t,p){p=+p||1;if(cur===t+':'+p)return;stack.push(t+':'+p);render(t,p,'f')}
 function goTab(t,p){p=+p||1;stack=[t+':'+p];render(t,p,'f')}
 function back(){if(stack.length>1){stack.pop();const [t,p]=stack[stack.length-1].split(':');render(t,+p,'b')}else goTab('boutique',1)}
@@ -1203,11 +1224,45 @@ function drawBq(){$('#bq').innerHTML=bqMarkup(rot)}
 
 // ---------- marchés ----------
 const SAGES=['#e3e7da','#d6dcca','#c5ccb6','#b0ba9f'];
-function agenda(){const m=MK.find(x=>x.id===mk);
- $('#mini').innerHTML=MK.map((x,i)=>`<button data-mm="${x.id}" style="background:${SAGES[i]}"><small>${x.day} ${x.d} juin</small><b>${x.town}</b><small>${x.hrs}</small></button>`).join('');
- $('#agenda').innerHTML=MK.map(x=>`<button class="agr" data-mm="${x.id}"><span class="dd">${x.day.slice(0,3)}.<b>${x.d}</b></span><span class="mm"><b>${x.town}</b><small>${x.place}</small></span><span class="hh">${x.hrs}</span><span class="ar">→</span></button>`).join('');
+// ---------- marchés modifiables (Espace Mimi) ----------
+const DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+let MKX=[];
+(()=>{try{const d=JSON.parse(localStorage.getItem('mimi-marches')||'null');if(d){if(Array.isArray(d.mk)&&d.mk.length){MK.length=0;d.mk.forEach(x=>MK.push(x))}if(Array.isArray(d.x))MKX=d.x}}catch(e){}
+ if(!MK.some(x=>x.id===mk))mk=MK[0].id})();
+function mkSave(){try{localStorage.setItem('mimi-marches',JSON.stringify({mk:MK,x:MKX}))}catch(e){}}
+function mkSort(){MK.sort((a,b)=>DAYS.indexOf(a.day)-DAYS.indexOf(b.day));const base=7;MK.forEach(m=>m.d=base+DAYS.indexOf(m.day))}
+function isoToday(){const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function mxUp(){const t=isoToday();return MKX.filter(x=>x.date>=t).sort((a,b)=>a.date<b.date?-1:1)}
+function mxLabel(x){const d=new Date(x.date+'T12:00');return DAYS[(d.getDay()+6)%7]+' '+d.getDate()+' '+['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'][d.getMonth()]}
+function mxText(x){const d=new Date(x.date+'T12:00'),usual=MK.find(m=>m.day===DAYS[(d.getDay()+6)%7]);
+ if(x.off)return usual?'Pas de marché ce jour-là (pas de '+usual.town+').':'Pas de marché ce jour-là.';
+ return x.town+(x.place?' · '+x.place:'')+(x.hrs?' · '+x.hrs:'')+(usual&&usual.town!==x.town?' (au lieu de '+usual.town+')':'')}
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mkEd(){
+ $('#mxList').innerHTML=mxUp().map(x=>`<div class="mxl"><span><b>${esc(mxLabel(x))}</b><small>${esc(mxText(x))}</small></span><button data-mxdel="${esc(x.id)}" aria-label="supprimer">×</button></div>`).join('')||'<p class="note" style="margin:8px 0 0">Aucun changement prévu.</p>';
+ $('#mkEd').innerHTML=MK.map(m=>`<div class="mke" data-mk="${esc(m.id)}"><div class="g2"><label>Jour<select data-f="day">${DAYS.map(d=>`<option ${d===m.day?'selected':''}>${d}</option>`).join('')}</select></label><label>Horaires<input data-f="hrs" value="${esc(m.hrs)}"></label></div>
+ <div class="g2"><label>Ville<input data-f="town" value="${esc(m.town)}"></label><label>Lieu<input data-f="place" value="${esc(m.place)}"></label></div>
+ <div class="row2"><small class="note" style="margin:0">Le ${esc(m.day.toLowerCase())}</small><button data-mkdel="${esc(m.id)}">Retirer ce marché</button></div></div>`).join('')}
+$('#mxOk').onclick=()=>{const date=$('#mxDate').value,off=$('#mxOff').checked,town=$('#mxTown').value.trim();
+ if(!date){toast('Choisis la date');return}if(!off&&!town){toast('Indique la ville du marché');return}
+ MKX=MKX.filter(x=>x.date!==date);MKX.push({id:'x'+Date.now(),date,off,town:off?'':town,place:off?'':$('#mxPlace').value.trim(),hrs:off?'':$('#mxHrs').value.trim()});
+ mkSave();['mxDate','mxTown','mxPlace','mxHrs'].forEach(i=>$('#'+i).value='');$('#mxOff').checked=false;mkEd();agenda();toast('Changement ajouté, visible dans l’agenda')};
+$('#mxList').addEventListener('click',e=>{const b=e.target.closest('[data-mxdel]');if(!b)return;MKX=MKX.filter(x=>x.id!==b.dataset.mxdel);mkSave();mkEd();agenda();toast('Changement supprimé')});
+$('#mkEd').addEventListener('change',e=>{const i=e.target.closest('[data-f]');if(!i)return;const m=MK.find(x=>x.id===i.closest('[data-mk]').dataset.mk);const f=i.dataset.f,v=i.value.trim();
+ if(f==='town'&&!v){toast('La ville ne peut pas être vide');i.value=m.town;return}
+ if(f==='town'&&v!==m.town){m.img='marche';m.stand='Stand de Mimi · '+(m.place||'Place du marché')}
+ m[f]=v;if(f==='place')m.stand='Stand de Mimi · '+(v||'Place du marché');if(f==='day')mkSort();mkSave();mkEd();agenda();toast('Marché mis à jour')});
+$('#mkEd').addEventListener('click',e=>{const b=e.target.closest('[data-mkdel]');if(!b)return;if(MK.length<=1){toast('Garde au moins un marché');return}
+ const i=MK.findIndex(x=>x.id===b.dataset.mkdel);MK.splice(i,1);if(!MK.some(x=>x.id===mk))mk=MK[0].id;mkSave();mkEd();agenda();toast('Marché retiré')});
+$('#mkAdd').onclick=()=>{const used=MK.map(m=>m.day);const day=DAYS.find(d=>!used.includes(d)&&d!=='Dimanche')||'Lundi';
+ MK.push({id:'m'+Date.now(),day,d:7,hrs:'8 h – 12 h',town:'Nouveau marché',place:'Place du marché',stand:'Stand de Mimi · Place du marché',img:'marche'});mkSort();mkSave();mkEd();agenda();
+ setTimeout(()=>{const l=$('#mkEd').lastElementChild;const n=[...$('#mkEd').children].find(c=>c.querySelector('[data-f="town"]').value==='Nouveau marché');(n||l).scrollIntoView({behavior:'smooth',block:'center'});(n||l).querySelector('[data-f="town"]').select()},80)};
+function agenda(){const m=MK.find(x=>x.id===mk)||MK[0];
+ $('#mini').innerHTML=MK.map((x,i)=>`<button data-mm="${esc(x.id)}" style="background:${SAGES[i%4]}"><small>${esc(x.day)} ${x.d} juin</small><b>${esc(x.town)}</b><small>${esc(x.hrs)}</small></button>`).join('');
+ const up=mxUp().slice(0,4);$('#mxBan').innerHTML=up.length?`<div class="mxban"><b>Changement de marché</b>${up.map(x=>`<p><b style="display:inline;font-size:13px">${esc(mxLabel(x))}</b> : ${esc(mxText(x))}</p>`).join('')}</div>`:'';
+ $('#agenda').innerHTML=MK.map(x=>`<button class="agr" data-mm="${x.id}"><span class="dd">${x.day.slice(0,3)}.<b>${x.d}</b></span><span class="mm"><b>${esc(x.town)}</b><small>${esc(x.place)}</small></span><span class="hh">${esc(x.hrs)}</span><span class="ar">→</span></button>`).join('');
  const WD=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];$('#week').innerHTML=WD.map((w,i)=>{const d=7+i,m=MK.find(x=>x.d===d);return `<button class="${m?'mk':'off'}" ${m?`data-mm="${m.id}"`:'disabled'}>${w}<b>${d}</b></button>`}).join('');
- $('#chips').innerHTML=MK.map(x=>`<button data-m="${x.id}" class="${x.id===mk?'on':''}">${x.town}</button>`).join('');
+ $('#chips').innerHTML=MK.map(x=>`<button data-m="${esc(x.id)}" class="${x.id===mk?'on':''}">${esc(x.town)}</button>`).join('');
  $('#mkTitle').textContent=m.town;$('#mkPlace').textContent=m.place;$('#mkStand').textContent=m.stand;$('#mkDay').textContent=mkDay(m);$('#mkHrs').textContent=m.hrs;const mi=$('#mkImg');if(!mi.src.includes(m.img)){mi.style.opacity=0;mi.onload=()=>mi.style.opacity=1;mi.src='img/'+m.img+'.webp'}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(b){mk=b.dataset.mm;agenda();go('reception',1)}});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mk=b.dataset.m;agenda()}});
