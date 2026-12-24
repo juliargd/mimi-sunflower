@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>mimi sunflower · application</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f9f8f5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="mimi">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+
+<style>
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--ink:#23241f;--ink2:#5b5d55;--paper:#f9f8f5;--card:#ecebe6;--line:#d9d8d2;--sage1:#e1e5d6;--sage2:#ccd3bf;--sage3:#b8c1a8;--sage4:#a6b096;--sage5:#56664f;--bar:#8a9a7e;
+ --f:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:var(--f);color:var(--ink);background:radial-gradient(120% 90% at 20% 0%,#eeede9 0%,#e4e3df 55%,#dcdcd8 100%);overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+.side{position:fixed;left:48px;top:50%;transform:translateY(-50%);max-width:300px;color:var(--ink2);font-size:14px;line-height:1.55}
+.side img{height:54px;display:block;margin-bottom:18px}
+.side b{display:block;color:var(--ink);font-weight:400;font-size:22px;letter-spacing:-.03em;margin-bottom:8px}
+#app{position:relative;width:390px;height:844px;border-radius:50px;background:var(--paper);overflow:hidden;box-shadow:0 40px 80px -40px rgba(40,40,30,.45),0 0 0 10px #1f201c,0 0 0 11px #3a3b35;transform-origin:center;flex:none}
+.wrap{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:calc(20px + var(--st)) 21px calc(100px + var(--sb));background:var(--paper)}
+.scr::-webkit-scrollbar{display:none}
+.scr.on{display:flex}
+.scr.notab{padding-bottom:calc(22px + var(--sb))}
+.scr.in-f{animation:inF .32s cubic-bezier(.2,.8,.2,1)}
+.scr.in-b{animation:inB .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes inF{from{transform:translateX(40%);opacity:.3}to{transform:none;opacity:1}}
+@keyframes inB{from{transform:translateX(-30%);opacity:.3}to{transform:none;opacity:1}}
+.scr>*{flex:none}
+.gtab{position:absolute;left:12px;right:12px;bottom:calc(10px + var(--sb));z-index:20;display:flex;justify-content:space-around;align-items:center;background:rgba(251,251,249,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:24px;height:64px;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);transition:transform .3s,opacity .3s}
+.gtab.hide{transform:translateY(130%);opacity:0;pointer-events:none}
+.gtab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--ink2);width:62px;padding-top:4px}
+.gtab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.gtab button.on{color:var(--ink)}
+.gtab button.on svg{stroke-width:1.9}
+.bagb{position:relative}
+.bagb .bc{position:absolute;right:0;top:1px;min-width:17px;height:17px;border-radius:9px;background:var(--sage5);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px;font-weight:600}
+.bagb .bc:empty{display:none}
+.fz{position:absolute;left:50%;top:50%;width:380px;height:756px;transform-origin:center}
+.seg{display:flex;background:#ecebe7;border-radius:99px;padding:4px;margin:0 0 16px}
+.seg button{flex:1;padding:9px 0;border-radius:99px;font-size:13.5px;color:var(--ink2)}
+.seg button.on{background:var(--ink);color:#fff}
+.mini{display:flex;gap:10px;overflow-x:auto;margin:0 -21px 18px;padding:0 21px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.mini::-webkit-scrollbar{display:none}
+.mini button{flex:none;width:150px;border-radius:18px;padding:12px 14px;text-align:left;scroll-snap-align:start}
+.mini small{display:block;font-size:12px;color:var(--ink2)}
+.mini b{display:block;font-weight:400;font-size:17px;letter-spacing:-.02em;margin:4px 0}
+.qrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.qrow .stepper{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff}
+.qrow .go{font-size:16px;color:#d9d8d0;display:flex;gap:10px}
+.top{display:flex;align-items:center;justify-content:space-between;height:34px;margin-bottom:12px}
+.top .k{font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.ic{width:34px;height:34px;display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.h1{font-size:31px;letter-spacing:-.045em;font-weight:400;margin:0 0 10px;line-height:1.08}
+.sub{font-size:13px;color:var(--ink2);margin:0 0 14px}
+.cta{margin-top:auto;position:sticky;bottom:0;z-index:5;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:14px;height:57px;padding:0 20px;font-size:17px;width:100%}
+.cta span:last-child{font-size:18px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.stepper{display:flex;align-items:center;gap:14px;border:1px solid #c9c9c2;border-radius:99px;padding:8px 14px;font-size:16px;background:rgba(255,255,255,.25)}
+.stepper button{font-size:18px;width:16px;line-height:1}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.foot{text-align:center;font-size:13px;color:#55574f;padding:18px 16px 28px}
+.toast{position:absolute;left:50%;bottom:calc(92px + var(--sb));white-space:nowrap;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:99px;font-size:14px;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* BOUTIQUE */
+.search{display:flex;gap:12px;margin-bottom:14px}
+.search label{flex:1;display:flex;align-items:center;gap:10px;background:#ecebe7;border-radius:12px;padding:0 14px;height:42px;color:var(--ink2);font-size:15px}
+.search input{border:0;background:none;outline:0;width:100%;font-size:15px}
+.filt{width:44px;height:42px;border-radius:12px;background:#a9ad94;display:grid;place-items:center;color:#fff}
+.hero{position:relative;height:136px;border-radius:24px;background:#b3b79e;overflow:hidden;margin-bottom:14px;color:#fff;text-align:left;width:100%}
+.hero img{position:absolute;right:0;top:0;height:100%;width:100%;object-fit:cover;object-position:right center}
+.hero b{position:absolute;left:22px;top:22px;font-weight:400;font-size:24px;line-height:1.1;letter-spacing:-.03em}
+.hero i{position:absolute;left:22px;bottom:20px;width:36px;height:26px;border-radius:99px;background:#fff;color:var(--ink);display:grid;place-items:center;font-style:normal}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;text-align:center;line-height:1.2}
+.cats span.t{width:100%;aspect-ratio:1/1.2;border-radius:12px;background:#ecebe7;display:grid;place-items:center;transition:background .2s}
+.cats button.on span.t{background:var(--sage2)}
+.cats svg{width:44px;height:44px;stroke:var(--ink);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.h2{font-size:20px;letter-spacing:-.03em;margin:4px 0 10px;font-weight:400}
+.news{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.news>button{position:relative;text-align:left}
+.news .ph{display:block;position:relative;border-radius:16px;overflow:hidden;background:#e7e6e2;aspect-ratio:4/5}
+.news .nm{display:flex;justify-content:space-between;font-size:14px;margin-top:7px}
+.news .nm small{color:var(--ink2);font-size:13px}
+.news img{width:100%;height:100%;object-fit:cover;display:block}
+.heart{position:absolute;right:8px;top:8px;width:26px;height:26px;display:grid;place-items:center}
+.heart svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.heart.on svg{fill:#c96a5b;stroke:#c96a5b}
+.tabbar{display:flex;justify-content:space-around;align-items:center;background:#fbfbf9;border-radius:22px;height:58px;margin-top:10px;box-shadow:0 6px 20px -10px rgba(0,0,0,.15)}
+.tabbar button{position:relative;width:40px;height:40px;display:grid;place-items:center}
+.tabbar svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on:after{content:"";position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:var(--ink)}
+#compo{padding:0}
+#compo .fz>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#compo .top{position:relative;z-index:2;margin:26px 21px 0;color:#fff}
+#compo .top .t{font-size:20px;letter-spacing:-.02em}
+.hot{position:absolute;z-index:2}
+.hot .dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35);transform:translate(-50%,-50%)}
+.hot .lab{position:absolute;white-space:nowrap;padding:5px 10px;border-radius:8px;color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hot svg{position:absolute;overflow:visible}
+.bcard{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:24px}
+.bcard img{width:74px;height:68px;border-radius:12px;object-fit:cover}
+.bcard .tx{flex:1;font-size:15px}
+.bcard .tx b{display:block;font-weight:400;font-size:20px;margin-top:8px}
+.rbtn{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
+#fiche{padding:0;background:#e9e9e7}
+#fiche .fz>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#fiche .pr{position:absolute;left:28px;top:70px;z-index:2}
+#fiche .pr b{display:block;font-size:34px;font-weight:500;letter-spacing:-.03em}
+#fiche .pr span{font-size:15px}
+#fiche .bag{position:absolute;right:26px;top:28px;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:2}
+#fiche .bag svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.4}
+.round{position:absolute;z-index:2;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.95);background:rgba(255,255,255,.25);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;font-size:22px;display:grid;place-items:center}
+.qtyb{position:absolute;z-index:2;left:150px;top:176px;background:rgba(35,36,31,.75);color:#fff;font-size:12px;padding:4px 9px;border-radius:99px;opacity:0;transition:.2s}
+.qtyb.on{opacity:1}
+.sw{position:absolute;right:26px;top:332px;z-index:2;display:flex;flex-direction:column;gap:11px}
+.sw button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.sw button.on{outline:1.5px solid var(--ink);outline-offset:1px}
+.tige{position:absolute;left:170px;top:470px;z-index:2;background:#fff;border-radius:6px;padding:8px 12px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.addbig{position:absolute;left:52px;right:20px;bottom:36px;z-index:2;background:var(--ink);color:#fff;border-radius:16px;padding:18px 24px;text-align:left}
+.addbig b{display:block;font-weight:400;font-size:23px;letter-spacing:-.02em;margin-bottom:6px}
+.addbig span{font-size:16px;color:#d9d8d0;display:flex;justify-content:space-between}
+/* COMPOSITION */
+.sageBg{background:radial-gradient(90% 60% at 30% 25%,#f2f3ec 0%,#d3d8c6 55%,#a9b29b 100%)}
+.stagec{position:relative;height:372px;flex:none}
+#bq{position:absolute;left:0;top:0;width:250px;height:340px;touch-action:none;cursor:grab}
+#bq svg{width:100%;height:100%;overflow:visible}
+.wheel{position:absolute;right:-6px;top:-8px;width:120px;height:330px;touch-action:none}
+.wb{position:absolute;border-radius:50%;border:3px solid #fff;overflow:visible;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:left .35s,top .35s,width .35s,height .35s,opacity .35s}
+.wb img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.wb i{position:absolute;right:-6px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pivot{position:absolute;left:40px;top:345px;font-size:12px;letter-spacing:.02em}
+.selc{display:flex;justify-content:space-between;align-items:center;border-radius:18px;padding:16px;margin:8px 0 12px}
+.selc b{font-weight:400;font-size:21px;letter-spacing:-.03em;display:block}
+.selc span{font-size:12px;color:var(--ink2)}
+.list{border-radius:18px;padding:6px 14px;margin-bottom:14px}
+.li{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid #d4d6cc}
+.li img{width:54px;height:62px;border-radius:12px;object-fit:cover}
+.li .n{flex:1;font-size:15px;line-height:1.45}
+.li .n small{display:block;font-size:12px;color:var(--ink2)}
+.li .n b{font-size:15px}
+.pill{border-radius:14px;padding:13px 15px;font-size:15px;display:flex;align-items:center;gap:10px;color:var(--ink2);width:100%;text-align:left}
+.mot{width:100%;border:0;background:none;outline:0;font-size:15px}
+.agenda{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.ag{display:flex;align-items:stretch;border-radius:20px;padding:12px 14px;text-align:left;width:100%;transition:transform .15s}
+.ag:active{transform:scale(.99)}
+.ag .d{width:92px;border-right:2px solid rgba(60,70,55,.35);font-size:15px;line-height:1}
+.ag .d b{display:block;font-weight:400;font-size:32px;letter-spacing:-.04em;margin-top:4px;line-height:1.05}
+.ag .m{flex:1;padding-left:14px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.ag .m small{font-size:12.5px;color:var(--ink2)}
+.ag .m b{font-weight:400;font-size:18px;letter-spacing:-.02em}
+.ag .ar{align-self:center;font-size:15px}
+.ag.on{outline:1.5px solid var(--ink)}
+/* RECEPTION */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+.chips button{background:#ecebe7;border-radius:12px;padding:10px 12px;font-size:14px;text-align:left}
+.chips button.on{background:var(--ink);color:#fff}
+.mk{position:relative;height:300px;flex:none;border-radius:24px;overflow:hidden;margin-bottom:12px}
+.mk img{width:100%;height:100%;object-fit:cover}
+.mk .g{position:absolute;left:14px;right:14px;bottom:14px;border-radius:16px;padding:12px 16px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.mk .g b{display:block;font-weight:400;font-size:22px;letter-spacing:-.03em}
+.mk .g span{font-size:15px}
+.mk .cr{position:absolute;right:12px;top:10px;font-size:10px;color:#fff;opacity:.8}
+.hrs{display:flex;justify-content:space-between;background:var(--sage2);border-radius:14px;padding:13px 15px;font-size:15px;margin-bottom:12px}
+.link{font-size:16px;text-align:left}
+.modes{display:flex;flex-direction:column;gap:13px;margin-bottom:12px}
+.mode{display:flex;align-items:center;gap:22px;background:#ecebe7;border-radius:18px;padding:0 20px;height:114px;text-align:left;width:100%;border:1px solid transparent;transition:background .2s}
+.mode.on{background:var(--sage1);border-color:#6f7a66}
+.mode svg{width:46px;height:46px;stroke:var(--ink);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mode .n{flex:1;font-size:16px}
+.mode .n small{display:block;font-size:12.5px;color:var(--ink2);margin-top:5px}
+.mode .r{width:12px;height:12px;border-radius:50%;border:1.3px solid var(--ink);position:relative}
+.mode.on .r:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--ink)}
+.slotsel{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.slotsel select{background:#ecebe7;border:0;border-radius:12px;padding:12px 14px;font-size:15px;width:196px}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.adr.bad{box-shadow:inset 0 0 0 1.5px #b5485a}.adrf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adrf .w{grid-column:1/-1}.adrf .adr{min-width:0}.adr{width:100%;box-sizing:border-box;border:0;border-radius:14px;background:#ecebe7;padding:14px;font-size:15px}
+.inbq{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.inbq p{width:100%;margin:0 0 2px;font-size:12.5px;color:var(--ink2)}
+.inbq button{display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 6px 6px 10px;font-size:13px}.inbq i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.inbq b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:400;font-size:14px;line-height:1}
+.tgtg{margin-top:16px;background:#ecebe7;border-radius:18px;padding:14px}.tgh{display:flex;align-items:center;gap:12px}.tgh>span:nth-child(2){flex:1;font-size:15px}.tgh small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.tgl{width:42px;height:42px;border-radius:50%;background:#00615f;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;letter-spacing:.5px}
+#tgAdd{background:var(--ink);color:#fff;border-radius:99px;padding:9px 14px;font-size:13.5px}
+.tgf{display:none;margin-top:12px}.tgf.on{display:block}.tgf label{display:flex;flex-direction:column;font-size:12.5px;gap:4px;margin-bottom:8px;color:var(--ink2)}.tgf input{min-width:0;width:100%;box-sizing:border-box;border:0;border-radius:10px;background:#fff;padding:10px;font-size:14px;color:var(--ink)}.tgf .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tgList .sum{margin-top:6px}#tgList small{display:block;font-size:12px;color:var(--ink2)}
+.okind{font-size:13px;margin:4px 0 0;color:var(--ink)}.oit{margin-bottom:8px}.otag{display:inline-block;background:var(--sage1);color:var(--ink);border-radius:99px;padding:4px 10px;font-size:12px}.oit ul{margin:6px 0 0;padding-left:18px}
+.dcats{display:flex;gap:7px;margin:0 0 10px;flex-wrap:nowrap;overflow-x:auto}.dcats button{white-space:nowrap}
+#pls .fl img{width:54px;height:54px;border-radius:12px;object-fit:cover}#pls .n{flex:1;font-size:15px}#pls .n small{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.pin{width:52px;border:0;border-radius:8px;background:#ecebe7;padding:5px 6px;font-size:13px}#pls .fl.dim img{opacity:.4}
+.acc{background:#ecebe7;border-radius:18px;margin-bottom:10px;overflow:hidden}
+.acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:18px 18px;font-size:17px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}.acc .chev{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .25s}
+.acc[open] .chev{transform:rotate(180deg)}.accb{padding:0 14px 16px;min-width:0}.accb .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.accb .grid .ph{min-width:0}.accb #curOrd>*{background:#fff;border-radius:14px}.mimicard>span:first-child{text-align:left}.acc .accb>div>.hello,.acc .accb .notif{background:#fff}
+.cal{background:#ecebe7;border-radius:20px;padding:14px 12px 10px}
+.calh{display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px}.calh b{font-size:17px;font-weight:500;text-transform:capitalize}
+.calh button{width:36px;height:36px;border-radius:50%;background:#fff;font-size:20px;line-height:1}.calh button:disabled{opacity:.3}
+.calw,.cald{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px}.calw span{font-size:12px;opacity:.55;padding-bottom:4px}
+.cald button{aspect-ratio:1;border-radius:50%;font-size:15px;background:transparent;color:var(--ink)}
+.cald button:disabled{opacity:.25;text-decoration:none}.cald button.ok{background:#fff}.cald button.on{background:var(--ink);color:#fff}
+.slots.hrs{background:none!important;padding:0!important}.slots.hrs button{flex:1 1 calc(25% - 8px);min-width:64px;padding:13px 0;font-size:16px}
+.slots button{background:#ecebe7;border-radius:12px;padding:10px 12px;font-size:15px}
+.slots button.on{background:var(--ink);color:#fff}
+.illu{border-radius:22px;overflow:hidden;background:#ebe5d8}
+.illu img{width:100%;height:100%;object-fit:cover;display:block}
+.sum{display:flex;justify-content:space-between;font-size:15.5px;padding:11px 0}
+.sum.bd{border-bottom:2px solid var(--line)}
+.sum b{font-weight:700}
+.sagebox{background:var(--sage1);border-radius:18px;padding:14px 15px;font-size:15.5px;margin:4px 0 10px}
+.sagebox small{display:block;font-size:12.5px;color:var(--ink2);margin-top:6px}
+.pay{width:100%;background:#ecebe7;border:0;border-radius:12px;padding:12px 14px;font-size:14px;margin:6px 0 8px}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total span{font-size:21px;letter-spacing:-.03em}
+.total b{font-weight:400;font-size:32px;letter-spacing:-.04em}
+.note{font-size:12px;color:var(--ink2);margin:8px 0 0}
+/* SUIVI */
+.prog{display:flex;gap:10px;margin-bottom:14px}
+.prog i{flex:1;height:4px;border-radius:9px;background:#e2e1dc}
+.prog i.on{background:#7c8b6f}
+.stp{font-size:13px;color:var(--ink2);margin:16px 0 14px;letter-spacing:.02em}
+.stt{font-size:21px;letter-spacing:-.03em;margin:0 0 10px}
+.std{font-size:15.5px;line-height:1.5;margin:0}
+.illu.sq{height:349px;flex:none}
+/* GESTION */
+.kpi{background:var(--sage1);border-radius:20px;padding:14px 14px 10px;margin-bottom:12px}
+.kpi small{font-size:12.5px;color:var(--ink2)}
+.kpi b{display:block;font-weight:400;font-size:44px;letter-spacing:-.05em;margin:2px 0 -18px}
+.bars{display:flex;align-items:flex-end;gap:5px;height:112px}
+.bars i{flex:1;background:var(--bar);border-radius:3px 3px 0 0;transition:height .5s}
+.lines .sum{padding:9px 0}
+.marge{font-size:22px;letter-spacing:-.03em;margin:10px 0}
+.addexp{background:#ecebe7;border-radius:16px;padding:14px 16px;font-size:15.5px;display:flex;gap:8px;align-items:center;width:100%}
+.expform{display:none;gap:6px;margin-top:8px}
+.expform.on{display:flex}
+.expform input{min-width:0;flex:1;border:0;border-radius:10px;background:#ecebe7;padding:10px;font-size:14px}
+.expform button{background:var(--ink);color:#fff;border-radius:10px;padding:0 12px;font-size:14px}
+.ords{display:flex;flex-direction:column;gap:13px}
+.ord{background:#ecebe7;border-radius:18px;padding:16px 16px 14px}
+.ord .row b{font-weight:400;font-size:22px;letter-spacing:-.03em}
+.ord .row strong{font-size:15px}
+.ord p{margin:10px 0 12px;font-size:15.5px}
+.st{border-radius:99px;padding:11px 16px;font-size:13.5px;background:#e6e5df;transition:background .2s,color .2s}
+.st.s1{background:var(--sage1)}
+.st.s2{background:var(--sage5);color:#fff}
+.det{font-size:15.5px}
+.ordd{display:none;font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.5}
+.ord.open .ordd{display:block}
+.fls{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.fl{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border-radius:14px;padding:2px;transition:background .2s}
+.fl.sel{background:#f0efea}
+.fl img{width:56px;height:62px;border-radius:12px;object-fit:cover}
+.fl .n{flex:1;font-size:16px;line-height:1.5}
+.fl .n small{display:block;font-size:12.5px;color:var(--ink2)}
+.on-l{background:var(--sage1);border-radius:99px;padding:11px 16px;font-size:13.5px}
+.on-l.off{background:#ecebe7;color:var(--ink2)}
+.edit{background:#ecebe7;border-radius:18px;padding:14px 15px}
+.edit b{display:block;font-weight:400;font-size:22px;letter-spacing:-.03em;margin-bottom:6px}
+.edit .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px}
+.edit input{width:100%;border:0;border-radius:10px;background:#fff;padding:12px;font-size:14px;margin-top:5px}
+@media (max-width:1000px){.side{display:none}}
+@media (max-width:520px){
+ body{background:var(--paper)}
+ .wrap{padding:0;display:block}
+ #app{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none;transform:none!important}
+}
+/* v4 */
+.brandm{height:40px;display:block}
+.hometop{display:flex;align-items:center;justify-content:space-between;margin:2px 0 16px}
+.sec{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:14px 0 6px}
+.li .acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.li .mod{font-size:12.5px;text-decoration:underline;color:var(--ink2)}
+.li .x{font-size:12.5px;color:var(--ink2)}
+.vlines .sum{padding:9px 0}
+/* fiche v4 */
+#fiche{padding:0;background:#e8e7e3;overflow:hidden}
+#fiche .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;transition:opacity .25s}
+#fiche .fbg.sq{object-fit:contain;object-position:50% 34%;height:78%}
+#fiche .ftop{position:absolute;left:14px;right:16px;top:calc(18px + var(--st));display:flex;justify-content:space-between;align-items:center;z-index:3}
+#fiche .ftop .bag{position:static}
+#fiche .pr{position:absolute;left:24px;top:calc(76px + var(--st));z-index:2}
+.infob{position:absolute;left:20px;top:calc(170px + var(--st));display:flex;flex-direction:column;gap:10px;z-index:3;align-items:flex-start}
+.infob button{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border-radius:99px;font-size:14px;color:var(--ink);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px -8px rgba(0,0,0,.3)}
+.infob i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.infob i svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.6}
+#fiche .sw{right:18px;top:38%}
+.sw button{position:relative}
+.sw button.na{background:#d9d8d3!important;cursor:not-allowed}
+.sw button.na:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:#8d8d87;transform:translateX(-50%) rotate(45deg)}
+.swl{position:absolute;right:58px;top:0;white-space:nowrap;font-size:12px;background:#fff;border-radius:6px;padding:4px 8px;opacity:0;transition:.2s;pointer-events:none}
+#fiche .addbig{left:16px;right:16px;bottom:calc(16px + var(--sb))}
+#fiche .addbig small{display:block;color:#bdbcb4;font-size:13px;margin:-2px 0 10px}
+.sheet{position:absolute;inset:0;z-index:30;background:rgba(30,30,25,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .in{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:28px 28px 0 0;padding:12px 24px calc(28px + var(--sb));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:80%;overflow:auto}
+.sheet.on .in{transform:none}
+.sheet .grab{display:block;width:40px;height:4px;border-radius:9px;background:#d4d3cd;margin:0 auto 16px}
+.sheet h3{font-weight:400;font-size:24px;letter-spacing:-.03em;margin:0 0 4px}
+.sheet .k2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.sheet p{font-size:15px;line-height:1.55;margin:12px 0}
+.sheet ol{list-style:none;padding:0;margin:14px 0 0;counter-reset:c}
+.sheet li{counter-increment:c;display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.sheet li:before{content:counter(c,decimal-leading-zero);font-size:12px;color:var(--ink2);padding-top:2px}
+.sheet .close{position:absolute;right:16px;top:14px;width:32px;height:32px;border-radius:50%;background:#ecebe7;font-size:16px}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.facts span{background:var(--sage1);border-radius:12px;padding:10px;font-size:12px;color:var(--ink2)}
+.facts b{display:block;font-weight:400;font-size:15px;color:var(--ink);margin-top:3px}
+/* catalogue */
+.catbar{display:flex;gap:6px;overflow-x:auto;margin:0 -21px 16px;padding:0 21px;scrollbar-width:none}
+.catbar::-webkit-scrollbar{display:none}
+.catbar button{flex:none;background:#ecebe7;border-radius:99px;padding:10px 15px;font-size:14px}
+.catbar button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px}
+.card{position:relative;text-align:left;display:block}
+.card .ph{display:block;border-radius:16px;overflow:hidden;background:#e7e6e2;aspect-ratio:4/5}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card .nm{display:block;font-size:14.5px;margin-top:8px}
+.card .nm small{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px}
+.card .plus{position:absolute;right:8px;top:calc(100% - 82px);width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:18px}
+.card.wide{grid-column:1/-1}
+.card.wide .ph{aspect-ratio:16/10}
+.hint{font-size:13px;color:var(--ink2);margin:-6px 0 14px;line-height:1.45}
+/* suivi v4 */
+.prog button{flex:1;height:22px;display:flex;align-items:center}
+.prog button i{display:block;width:100%;height:4px;border-radius:9px;background:#e2e1dc}
+.prog button.on i{background:#7c8b6f}
+.stlab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);margin:-8px 0 14px}
+.illu.sq img{transition:opacity .25s}
+.empty{border:1.5px dashed #cfcec7;border-radius:18px;padding:22px 18px;text-align:center;font-size:14.5px;color:var(--ink2);line-height:1.5}
+.empty button{margin-top:12px;background:var(--ink);color:#fff;border-radius:12px;padding:11px 16px;font-size:14px}
+/* v5 */
+.chero{position:relative;display:block;width:100%;height:270px;border-radius:26px;overflow:hidden;background:#b3b79e;margin-bottom:14px;text-align:left;color:#fff}
+.chero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,15,0) 15%,rgba(20,22,15,.62) 100%)}
+.chero .tx{position:absolute;left:20px;right:20px;bottom:16px;z-index:2}
+.chero small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+.chero b{display:block;font-weight:400;font-size:30px;letter-spacing:-.04em;line-height:1.05;margin:4px 0 6px}
+.chero span{display:block;font-size:13.5px;opacity:.92;max-width:240px;line-height:1.4}
+.chero i{display:inline-block;margin-top:12px;background:#fff;color:var(--ink);font-style:normal;font-size:14px;border-radius:99px;padding:10px 14px}
+.hero.sm{height:104px}
+.hero.sm b{font-size:19px;top:18px}
+.hero.sm i{bottom:16px}
+.hero.sm em{position:absolute;left:22px;top:44px;font-style:normal;font-size:13px;opacity:.9}
+.likeb{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;z-index:2}
+.likeb svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.likeb.on svg{fill:#c96a5b;stroke:#c96a5b}
+.fl-like{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;margin-right:8px}
+.fl-like svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.fl-like.on svg{fill:#c96a5b;stroke:#c96a5b}
+.ftop .rgt{display:flex;align-items:center}
+.selc{flex-wrap:wrap;gap:10px}
+.selc .ssw{display:flex;gap:8px;width:100%;margin-top:2px}
+.selc .ssw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.15);position:relative}
+.selc .ssw button.on{outline:1.5px solid var(--ink);outline-offset:1px}
+.selc .ssw button.na{background:#d9d8d3!important}
+.selc .ssw button.na:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:#8d8d87;transform:translateX(-50%) rotate(45deg)}
+.bqth{width:54px;height:62px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#f3f3ec,#ccd3bf);display:grid;place-items:center;flex:none;overflow:hidden}
+.bqth svg{width:52px;height:70px;margin-top:6px}
+.card.cut .ph{background:transparent}
+.card.cut .ph img{object-fit:contain;padding:8px}
+.card.off .ph img{filter:grayscale(1);opacity:.55}
+.card .tag{position:absolute;left:8px;top:8px;background:#fff;border-radius:99px;font-size:11px;padding:5px 9px;z-index:2}
+.gtab button{position:relative}
+.gtab .dot{position:absolute;top:2px;right:16px;width:8px;height:8px;border-radius:50%;background:#c96a5b;display:none}
+.gtab .dot.on{display:block}
+.notif{display:flex;gap:12px;align-items:center;background:var(--sage1);border-radius:16px;padding:12px 14px;margin-bottom:8px;width:100%;text-align:left}
+.notif.new{background:#f6e3df}
+.notif i{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;flex:none}
+.notif i svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.notif b{display:block;font-weight:400;font-size:15px}
+.notif small{font-size:12.5px;color:var(--ink2)}
+.ocard{display:block;width:100%;text-align:left;background:#ecebe7;border-radius:18px;padding:16px;margin-bottom:6px}
+.ocard b{font-weight:400;font-size:19px;letter-spacing:-.02em}
+.ocard .prog{margin:12px 0 6px}
+.hist{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.hist small{display:block;font-size:12px;color:var(--ink2)}
+.mimicard{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--ink2)}
+.mimicard b{font-weight:400;color:var(--ink)}
+.rolesw{display:flex;background:#fbfbf9;border-radius:99px;padding:4px;margin-top:22px;width:max-content}
+.rolesw button{padding:10px 16px;border-radius:99px;font-size:13.5px}
+.rolesw button.on{background:var(--ink);color:#fff}
+#mtab{background:rgba(35,36,31,.94)}
+#mtab button{color:#a9aa9f}
+#mtab button.on{color:#fff}
+.mband{background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;font-size:12.5px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.mband button{color:#fff;text-decoration:underline;font-size:12.5px}
+.ecols{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ecols button{display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:7px 11px 7px 7px;font-size:13px}
+.ecols button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
+.ecols button.off{color:#9a9a93;text-decoration:line-through}
+.ecols button.off i{background:#d9d8d3!important}
+.etog{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px}
+.sw-t{width:46px;height:28px;border-radius:99px;background:#cfcec7;position:relative;transition:.2s}
+.sw-t:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw-t.on{background:var(--sage5)}
+.sw-t.on:after{left:21px}
+
+/* v6 */
+.scr.in-f{animation-duration:.14s}.scr.in-b{animation-duration:.14s}
+#fiche{background:#eae6e3}
+#fiche .fbg{top:calc(62px + var(--st));height:calc(100% - 62px - var(--st));object-position:62% 0}
+#fiche .fbg.sq{object-fit:contain;object-position:50% 50%;top:calc(70px + var(--st));height:calc(100% - 300px - var(--st) - var(--sb));width:100%}
+#fiche .pr{display:none}
+#fiche .sw{top:46%}
+#fiche .nmr{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#fiche .nmr b{margin-bottom:6px}
+#fiche .nmr .fpr{font-size:19px;white-space:nowrap}
+#fiche .nmr .fpr small{display:inline;font-size:12px;color:#bdbcb4;margin-left:4px}
+.card[data-prod]{cursor:pointer}
+.grid .gh{grid-column:1/-1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:8px 0 -2px}
+.ag .th{width:54px;height:54px;border-radius:14px;object-fit:cover;flex:none;margin-right:12px;align-self:center}
+.mk img{transition:opacity .2s}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.duo button{position:relative;height:150px;border-radius:20px;overflow:hidden;text-align:left;color:#fff;background:#c5ccb6}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.duo button:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
+.duo span{position:absolute;left:14px;right:12px;bottom:12px;z-index:1;font-size:17px;letter-spacing:-.02em;line-height:1.15}
+.duo small{display:block;font-size:11.5px;opacity:.9;margin-top:3px}
+.frm{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.frm label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink2)}
+.frm input,.frm select,.frm textarea{border:0;border-radius:12px;background:#ecebe7;padding:12px 14px;font-size:15px;color:var(--ink);width:100%;font-family:inherit}
+.frm textarea{min-height:96px;resize:vertical}
+.frm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tchips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.tchips button{background:#ecebe7;border-radius:99px;padding:9px 14px;font-size:13.5px}
+.tchips button.on{background:var(--ink);color:#fff}
+.wedopt{display:none;flex-wrap:wrap;gap:7px}
+.wedopt.on{display:flex}
+.wedopt button{border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12.5px}
+.wedopt button.on{background:#e1e5d6;border-color:#a6b096}
+.mhero{position:relative;height:190px;border-radius:22px;overflow:hidden;margin:0 0 16px}
+.mhero img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.login{background:#ecebe7;border-radius:20px;padding:18px 16px;margin-bottom:14px}
+.login b{display:block;font-weight:400;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+.login p{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:15px;margin-bottom:8px}
+.gbtn svg{width:18px;height:18px}
+.ebtn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:12px;background:var(--ink);color:#fff;font-size:15px}
+.hello{display:flex;align-items:center;gap:12px;background:#ecebe7;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.hello i{width:40px;height:40px;border-radius:50%;background:#c5ccb6;display:grid;place-items:center;font-style:normal;font-size:17px;flex:none}
+.hello span{flex:1;font-size:15px}.hello small{display:block;font-size:12px;color:var(--ink2)}
+.hello button{font-size:12.5px;text-decoration:underline;color:var(--ink2)}
+.dem{background:#ecebe7;border-radius:18px;padding:14px 16px;margin-bottom:10px;font-size:13.5px}
+.dem .row{margin:0}
+.dem b{font-weight:400;font-size:16px}
+.dem p{margin:6px 0 8px;color:var(--ink2);font-size:13px}
+.dem .stt{display:inline-block;border-radius:99px;padding:5px 11px;font-size:12px;background:#fff}
+.dem .stt.q{background:#e1e5d6}.dem .stt.ok{background:var(--ink);color:#fff}
+.dem .acts{display:flex;gap:8px;margin-top:10px;align-items:center}
+.dem .acts input{flex:1;min-width:0;border:0;border-radius:10px;background:#fff;padding:10px;font-size:14px}
+.dem .acts button{background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-size:13.5px}
+
+/* v7 */
+#fiche .fbg{transition:opacity .25s,transform .0s;transform-origin:50% 0}
+#fiche .fbg.pp{top:0;height:100%;object-position:50% 0}
+#fiche .fbg.ph{top:0;height:100%;object-fit:cover;object-position:50% 0;transform:none!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%)}
+#fiche.isph .sw{display:none}
+.chero img{object-position:78% 0}
+.chero:after{background:linear-gradient(180deg,rgba(20,22,15,0) 30%,rgba(20,22,15,.55) 100%)}
+.card.wide .ph img{object-position:65% 10%}
+.wb{transition:left .3s,top .3s,width .3s,height .3s,opacity .2s}
+.wheel{top:0;height:330px}
+#fiche .fbg{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 100%);mask-composite:intersect}
+#fiche .fbg.sq,#fiche .fbg.pp{-webkit-mask-image:none;mask-image:none}
+#fiche .fpr span{display:inline;color:#fff;font-size:inherit}
+#fiche .fbg.fr{object-fit:fill;-webkit-mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent 0,#000 7%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),linear-gradient(to bottom,transparent 0,#000 7%,#000 100%);mask-composite:intersect;transform:none}
+.infob{top:auto;bottom:calc(190px + var(--sb))}
+/* agenda v7 */
+.week{display:flex;gap:6px;margin:4px 0 18px;align-items:flex-start}
+.week button{flex:1;height:auto;min-height:0;border-radius:14px;padding:9px 0 8px;text-align:center;font-size:11px;color:var(--ink2);background:transparent;border:1px solid var(--line);line-height:1.2}
+.week button b{display:block;font-weight:400;font-size:19px;color:var(--ink);letter-spacing:-.03em}
+.week button.mk{background:#e1e5d6;border-color:#e1e5d6}
+.week button.mk:after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:var(--sage5);margin:4px auto 0}
+.week button.off{opacity:.45}
+.agl{border-top:1px solid var(--line);margin-bottom:18px}
+.agr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 2px;border-bottom:1px solid var(--line)}
+.agr .dd{width:44px;flex:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);line-height:1.25}
+.agr .dd b{display:block;font-weight:400;font-size:24px;letter-spacing:-.04em;color:var(--ink);text-transform:none}
+.agr .mm{flex:1;min-width:0}
+.agr .mm b{display:block;font-weight:400;font-size:18px;letter-spacing:-.02em}
+.agr .mm small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px}
+.agr .hh{font-size:13px;color:var(--ink2);white-space:nowrap}
+.agr .ar{font-size:15px}
+.atl{display:flex;gap:12px;align-items:center;background:#ecebe7;border-radius:18px;padding:14px 16px;font-size:13px;color:var(--ink2);margin-bottom:16px}
+.atl b{display:block;color:var(--ink);font-weight:400;font-size:15px}
+/* suivi 3D */
+.s3d{position:relative;height:330px;flex:none;border-radius:22px;background:radial-gradient(70% 60% at 50% 45%,#fbf6ec 0%,#efe9dc 70%,#e6dfcf 100%);overflow:hidden;display:grid;place-items:center}
+.s3d img{width:78%;max-height:88%;object-fit:contain;animation:flt 3.2s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(80,60,30,.18));transition:opacity .25s}
+.s3d .sh{position:absolute;left:50%;bottom:24px;width:46%;height:16px;border-radius:50%;background:rgba(90,70,40,.16);transform:translateX(-50%);animation:shd 3.2s ease-in-out infinite;filter:blur(3px)}
+.s3d.go img{animation:drv 1.1s ease-in-out infinite}
+.s3d img[src*=illu]{border-radius:18px;width:84%}
+.s3d.go .sh{animation:none}
+.s3d .sp{position:absolute;width:8px;height:8px;border-radius:50%;background:#F4B331;opacity:0;animation:spk 2.6s ease-in-out infinite}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+@keyframes shd{0%,100%{transform:translateX(-50%) scale(1);opacity:.9}50%{transform:translateX(-50%) scale(.82);opacity:.55}}
+@keyframes drv{0%,100%{transform:translate(-4px,0) rotate(-.6deg)}25%{transform:translate(0,-3px)}50%{transform:translate(4px,0) rotate(.6deg)}75%{transform:translate(0,-2px)}}
+@keyframes spk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+/* mesure v7 */
+#mesure.wed [data-only="occ"],#mesure.occ [data-only="wed"]{display:none}
+.steps3{display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
+.steps3 div{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink2);line-height:1.4}
+.steps3 i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.steps3 b{display:block;color:var(--ink);font-weight:400;font-size:15px}
+</style>
+</head>
+<body>
+<div class="side"><img src="img/logo.webp" alt="mimi sunflower"><b>L’application</b>Maquette interactive : tout est cliquable et chaque écran défile. Ouvre ce lien sur ton téléphone pour la voir en plein écran.<br><br><small>Données d’exemple · marchés et horaires fictifs.</small><div class="rolesw" id="roleSw"><button data-role="client" class="on">Côté client</button><button data-role="mimi">Espace Mimi</button></div></div>
+<div class="wrap"><div id="app">
+ <nav class="gtab" id="gtab">
+  <button data-tab="boutique:1" data-tg="0"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+  <button data-tab="composition:1" data-tg="1"><svg viewBox="0 0 24 24"><path d="M12 20v-8M12 12c0-4 2-6 5-7 0 4-2 6-5 7zM12 12c0-4-2-6-5-7 0 4 2 6 5 7zM12 14c-2-1-4-1-6 0M12 14c2-1 4-1 6 0"/></svg>Atelier</button>
+  <button data-tab="composition:3" data-tg="2"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Marchés</button>
+  <button data-tab="espace:1" data-tg="3"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg>Mon espace<span class="dot" id="espDot"></span></button>
+ </nav>
+ <nav class="gtab hide" id="mtab">
+  <button data-tab="gestion:1" data-mg="1"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Compta</button>
+  <button data-tab="gestion:2" data-mg="2"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Commandes</button>
+  <button data-tab="gestion:3" data-mg="3"><svg viewBox="0 0 24 24"><path d="M12 20v-8M12 12c0-4 2-6 5-7 0 4-2 6-5 7zM12 12c0-4-2-6-5-7 0 4 2 6 5 7z"/></svg>Dispo</button>
+  <button data-role="client"><svg viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10"/></svg>Côté client</button>
+ </nav>
+ <div class="toast" id="toast"></div>
+ <div class="sheet" id="sheet"><div class="in"><span class="grab"></span><button class="close" id="shX" aria-label="fermer">✕</button><span class="k2" id="shK"></span><h3 id="shT"></h3><div id="shB"></div></div></div>
+</div></div>
+
+<template id="tpl">
+<!-- ===== BOUTIQUE ===== -->
+<section class="scr" data-g="boutique" data-p="1" id="home">
+ <div class="hometop"><img class="brandm" src="img/logo.webp" alt="mimi sunflower"><button class="ic" data-go="composition:2" aria-label="panier">%BAG%</button></div>
+ <div class="search"><label><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Rechercher une fleur"></label><button class="filt" aria-label="catalogue" data-cat="0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="1.8" fill="#a9ad94"/><circle cx="15" cy="12" r="1.8" fill="#a9ad94"/><circle cx="10" cy="17" r="1.8" fill="#a9ad94"/></svg></button></div>
+ <button class="chero" data-tab="composition:1"><img src="img/hero-composer.webp" alt="" onerror="this.remove()"><span class="tx"><small>L’atelier</small><b>Compose<br>ton bouquet</b><span>Choisis tes fleurs et leurs couleurs, Mimi l’assemble pour toi.</span><i>Commencer →</i></span></button>
+ <div class="cats" id="cats"></div>
+ <button class="hero sm" data-go="boutique:2"><img src="img/bouquet-du-jour.webp" alt=""><b>Bouquet du jour</b><em>36 € · prêt à offrir</em><i>→</i></button>
+ <div class="duo"><button data-mes="mariage"><img src="img/mesure-mariage.webp" alt="" onerror="this.remove()"><span>Mariages<small>Sur devis</small></span></button><button data-mes="autre"><img src="img/mesure-anniv.webp" alt="" onerror="this.remove()"><span>Occasions spéciales<small>Deuil, anniversaire, naissance…</small></span></button></div>
+ <div class="row"><h2 class="h2">Prochains marchés</h2><button data-tab="composition:3" style="font-size:13px">Tout voir →</button></div>
+ <div class="mini" id="mini"></div>
+ <div class="row"><h2 class="h2">Les fleurs de la semaine</h2><button data-cat="0" style="font-size:13px">Tout voir →</button></div>
+ <div class="news" id="news"></div>
+</section>
+
+<section class="scr notab" data-g="boutique" data-p="2" id="compo"><div class="fz">
+ <img src="img/composition.webp" alt="bouquet du jour">
+ <div class="top"><button class="ic bk"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="t">Bouquet du jour</span><button class="ic" id="likeCompo"><svg viewBox="0 0 24 24" style="stroke:#fff"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+ <div id="hots"></div>
+ <div class="bcard glass"><img src="img/bouquet-du-jour.webp" alt="" style="object-position:75% 50%"><div class="tx">Bouquet du jour<b id="bdjPrice">36 €</b></div><button class="rbtn" id="addBdj" aria-label="ajouter le bouquet au panier">+</button></div>
+</div></section>
+
+<section class="scr notab" data-g="boutique" data-p="3" id="fiche">
+ <img class="fblur" src="" alt="" id="ficheBlur" style="display:none"><img class="fbg" alt="" id="ficheImg">
+ <div class="ftop"><button class="ic bk" aria-label="retour"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="rgt"><button class="fl-like" id="fLike" aria-label="j’aime">%HEART%</button><button class="bag" data-go="composition:2" aria-label="panier"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg></button></span></div>
+ <div class="pr"><b id="fichePrice">4,00 €</b></div>
+ <div class="infob"><button id="bDesc"><i>i</i>Description</button><button id="bCare"><i><svg viewBox="0 0 24 24"><path d="M12 3.5s-6 6.6-6 10.5a6 6 0 0 0 12 0c0-3.9-6-10.5-6-10.5z"/></svg></i>Entretien</button></div>
+ <div class="sw" id="sw"></div>
+ <div class="addbig"><div class="nmr"><b id="ficheName">Pavot d’Islande</b><b class="fpr"><span id="fpr2">4,00 €</span><small id="fUnit">la tige</small></b></div><small id="ficheVar">Pêche · tige de 45 cm</small><div class="qrow"><div class="stepper"><button id="fM2" aria-label="moins">−</button><span id="fQ2">1</span><button id="fP2" aria-label="plus">+</button></div><button class="go" id="ficheAdd">Ajouter <span>→</span></button></div></div>
+</section>
+
+<section class="scr" data-g="boutique" data-p="4" id="cat">
+ <div class="top"><button class="ic bk"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="k">Catalogue</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <div class="catbar" id="catbar"></div>
+ <h1 class="h1" id="catT">Fleurs</h1>
+ <p class="hint" id="catH"></p>
+ <div class="grid" id="catGrid"></div>
+</section>
+
+<!-- ===== COMPOSITION ===== -->
+<section class="scr sageBg" data-g="composition" data-p="1">
+ <div class="top"><span class="ic"></span><span class="k">Atelier</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <h1 class="h1">Créer mon bouquet</h1>
+ <p class="sub">Fais glisser la roue, touche une fleur pour l’ajouter.</p>
+ <div class="stagec"><div id="bq"></div><div class="wheel" id="wheel"></div><div class="pivot">←&nbsp;&nbsp;&nbsp;Pivoter à 360°&nbsp;&nbsp;&nbsp;→</div></div>
+ <div class="selc glass"><div><b id="selName">Pavot</b><span id="selPrice">4 € la tige</span></div><div class="stepper"><button data-d="-1" class="selStep">−</button><span id="selQty">3</span><button data-d="1" class="selStep">+</button></div><div class="ssw" id="selSw"></div></div>
+ <div class="row" style="font-size:16px;margin-bottom:14px"><button id="clearAll">Tout retirer</button><span id="stemCount">9 / 24 tiges</span></div>
+ <div class="inbq" id="inBq"></div>
+ <button class="cta" id="bqDone"><span id="ctaCart">Mettre mon bouquet au panier · 38 €</span><span>→</span></button>
+</section>
+
+<section class="scr sageBg" data-g="composition" data-p="2" style="background:radial-gradient(90% 60% at 60% 30%,#f3f3ee 0%,#d5d9c9 60%,#aab39c 100%)">
+ <div class="top"><button class="ic bk"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="k">Mon panier</span><span class="ic"></span></div>
+ <h1 class="h1">Mon panier</h1>
+ <p class="sub" id="cartSub"></p>
+ <div id="cartList"></div>
+ <label class="pill glass" id="motWrap" style="margin-top:6px"><span style="font-size:20px">+</span><input class="mot" id="mot" placeholder="Ajouter un petit mot" maxlength="120"></label>
+ <div class="pill glass" style="margin-top:12px;margin-bottom:24px;justify-content:space-between;color:var(--ink);padding:16px 15px"><span>Sous-total</span><b style="font-weight:400;font-size:22px;letter-spacing:-.03em" id="subTot">38 €</b></div>
+ <button class="cta" id="toReception"><span>Choisir la réception</span><span>→</span></button>
+</section>
+
+<section class="scr" data-g="composition" data-p="3">
+ <div class="top"><span class="ic"></span><span class="k">Marchés</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <h1 class="h1">Agenda des marchés</h1>
+ <p class="sub">Retrouve Mimi sur les marchés cette semaine. Touche un marché pour voir le stand.</p>
+ <div class="week" id="week"></div>
+ <div class="agl" id="agenda"></div>
+ <div class="atl"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3" style="flex:none;color:var(--ink)"><path d="M9 22 24 9l15 13v17H9zM17 39V26a7 7 0 0 1 14 0v13"/></svg><span><b>Retrait à l’atelier</b>Lourdes, tous les après-midi à partir de 15 h.</span></div>
+</section>
+
+<!-- ===== RECEPTION ===== -->
+<section class="scr" data-g="reception" data-p="1">
+ <div class="top"><button class="ic bk"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="k">Le stand</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <h1 class="h1" id="mkTitle">Lourdes</h1>
+ <div class="chips" id="chips"></div>
+ <div class="mk"><img src="img/marche-lourdes.webp" alt="le stand mimi sunflower au marché" id="mkImg" onerror="this.src='img/marche.webp'"><div class="g"><b id="mkPlace">Devant les halles</b><span id="mkStand">Stand 12 · Devant les halles</span></div></div>
+ <div class="hrs"><span id="mkDay">Vendredi 11 juin</span><b id="mkHrs">8 h – 13 h</b></div>
+ <p class="hint" style="margin:4px 0 16px">Commande avant la veille 18 h : ton bouquet t’attend au stand et tu règles sur place.</p>
+ <button class="cta" id="retirerIci"><span>Retirer ma commande ici</span><span>→</span></button>
+</section>
+
+<section class="scr" data-g="reception" data-p="2">
+ <div class="top"><button class="ic bk"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="k">Réception</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <h1 class="h1">Mode de réception</h1>
+ <div class="modes" id="modes"></div>
+ <div id="zoneBox" style="display:none;margin-top:14px"><p class="note" style="margin:0 0 8px">Distance depuis Lourdes : plus c’est loin, plus c’est cher (30 km maximum).</p><div class="slots" id="zones"></div></div>
+ <div id="adrBox" style="display:none;margin-top:14px"><p class="note" style="margin:0 0 8px" id="adrNote"></p><div class="adrf"><input class="adr" id="aPre" placeholder="Prénom" autocomplete="given-name"><input class="adr" id="aNom" placeholder="Nom" autocomplete="family-name"><input class="adr w" id="aRue" placeholder="Adresse (numéro et rue)" autocomplete="address-line1"><input class="adr w" id="aCmp" placeholder="Complément (bâtiment, étage…) · facultatif" autocomplete="address-line2"><input class="adr" id="aCp" placeholder="Code postal" inputmode="numeric" autocomplete="postal-code"><input class="adr" id="aVil" placeholder="Ville" autocomplete="address-level2"><input class="adr w" id="aTel" placeholder="Téléphone" type="tel" autocomplete="tel"></div></div>
+ <div id="mkPick"><span style="font-size:14px">Quel marché ?</span><div class="chips" id="mchips" style="margin-top:8px"></div></div>
+ <div style="height:18px"></div>
+ <button class="cta" id="toCal"><span>Choisir le jour</span><span>→</span></button>
+</section>
+
+<section class="scr" data-g="reception" data-p="3">
+ <div class="top"><button class="ic bk"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="k">Jour et heure</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <h1 class="h1" id="calH">Quel jour ?</h1>
+ <p class="note" id="calNote" style="margin:-4px 0 12px"></p>
+ <div class="cal"><div class="calh"><button id="calPrev" aria-label="mois précédent">‹</button><b id="calM"></b><button id="calNext" aria-label="mois suivant">›</button></div>
+ <div class="calw"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="cald" id="calD"></div></div>
+ <div id="hBox" style="display:none"><h2 class="h2" style="margin:20px 0 10px;font-size:18px">À quelle heure ?</h2><div class="slots hrs" id="slots"></div></div>
+ <div style="height:18px"></div>
+ <button class="cta" id="toCheck"><span>Vérifier la commande</span><span>→</span></button>
+</section>
+
+<section class="scr" data-g="reception" data-p="4">
+ <div class="top"><button class="ic bk"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="k">Validation</span><span class="ic"></span></div>
+ <h1 class="h1">Ma commande</h1>
+ <div class="illu" style="height:170px;flex:none;margin-bottom:10px"><img src="img/illu-commande.webp" alt=""></div>
+ <div class="vlines" id="vLines"></div>
+ <div class="sum bd"><span id="vMode">Retrait au marché</span><b id="vModeP">0 €</b></div>
+ <div class="sagebox" id="vWhen"></div>
+ <span style="font-size:14px">Paiement</span>
+ <select class="pay" id="paySel"><option>Sur place · carte bancaire</option><option>Sur place · espèces</option></select>
+ <div class="total"><span>Total</span><b id="vTot">38 €</b></div>
+ <p class="note" style="margin-bottom:16px">Rien n’est payé dans l’app : tu règles au retrait ou à la livraison.</p>
+ <button class="cta" id="confirm"><span>Confirmer la commande</span><span>→</span></button>
+</section>
+
+<!-- ===== SUIVI ===== -->
+<section class="scr" data-g="suivi" data-p="1">
+ <div class="top"><button class="ic bk"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="k ordno">Commande nº 1042</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <h1 class="h1" id="suT">En préparation</h1>
+ <div class="prog" id="prog"><button data-s="0" class="on"><i></i></button><button data-s="1"><i></i></button><button data-s="2"><i></i></button></div>
+ <div class="stlab"><span>Atelier</span><span id="suL2">En route</span><span id="suL3">Livré</span></div>
+ <div class="s3d" id="s3d"><span class="sh"></span><span class="sp" style="left:22%;top:24%"></span><span class="sp" style="left:74%;top:30%;animation-delay:.9s"></span><span class="sp" style="left:64%;top:16%;animation-delay:1.7s;background:#E9AEB8"></span><img src="img/illu-atelier.webp" alt="" id="suImg" onerror="this.src='img/illu-atelier.webp'"></div>
+ <p class="stp" id="suStep">ÉTAPE 01 / 03</p><h3 class="stt" id="suH">À l’atelier</h3><p class="std" id="suD">Mimi coupe les tiges, assemble les fleurs et noue le ruban.</p>
+ <p class="hint" style="margin-top:14px" id="suInfo"></p>
+</section>
+
+<!-- ===== MON ESPACE ===== -->
+<section class="scr" data-g="espace" data-p="1">
+ <div class="top"><span class="ic"></span><span class="k">Mon espace</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <h1 class="h1">Mon espace</h1>
+ <details class="acc"><summary><span>Mon compte</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="accb"><div id="acct"></div></div></details>
+ <details class="acc" open id=accN><summary><span>Notifications</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="accb"><div id="notifs"></div></div></details>
+ <details class="acc" open><summary><span>Commande en cours</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="accb"><div id="curOrd"></div></div></details>
+ <details class="acc"><summary><span>Mes fleurs préférées</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="accb"><p class="hint" style="margin:0 0 10px">Touche le cœur sur une fleur. Si elle n’est plus là, on te prévient dès son retour.</p><div class="grid" id="favs"></div></div></details>
+ <details class="acc" id=accD><summary><span>Mes demandes sur mesure</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="accb"><div id="myDem"></div></div></details>
+ <details class="acc"><summary><span>Mes commandes</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="accb"><div id="hist"></div></div></details>
+ <button class="mimicard" data-mes="autre" style="margin-top:14px"><span>Un mariage, un hommage, un anniversaire ?<br><b>Faire une demande sur mesure</b></span><span>→</span></button>
+ <button class="mimicard" data-role="mimi"><span>Tu es Mimi ?<br><b>Accéder à l’espace privé</b></span><span>→</span></button>
+</section>
+
+
+<section class="scr" data-g="mesure" data-p="1" id="mesure">
+ <div class="top"><button class="ic bk" aria-label="retour"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></svg></button><span class="k" id="mesK">Sur mesure</span><button class="ic" data-go="composition:2">%BAG%</button></div>
+ <div class="mhero"><img id="mesImg" src="img/mesure-mariage.webp" alt="" onerror="this.style.opacity=0"></div>
+ <h1 class="h1" id="mesT">Mariages & sur mesure</h1>
+ <p class="sub" id="mesS">Mimi crée aussi pour tes grands moments. Décris ton projet, elle te répond avec un devis sous 48 h.</p>
+ <div data-only="wed">
+  <p class="sec" style="margin-top:4px">Comment ça se passe</p>
+  <div class="steps3"><div><i>1</i><span><b>Tu racontes ton mariage</b>La date, le lieu, l’ambiance et ce dont tu as besoin.</span></div><div><i>2</i><span><b>Rendez-vous avec Mimi</b>Au stand ou à l’atelier, pour choisir les fleurs et les couleurs.</span></div><div><i>3</i><span><b>Ton devis, puis le jour J</b>Mimi prépare tout et livre sur place le matin.</span></div></div>
+  <p class="sec">Ce dont tu as besoin</p>
+  <div class="wedopt on" id="wedOpt" style="margin:0 0 16px"></div>
+ </div>
+ <div data-only="occ">
+  <p class="sec" style="margin-top:4px">L’occasion</p>
+  <div class="tchips" id="mesTypes"></div>
+ </div>
+ <div class="frm">
+  <label>Ton projet<textarea id="mDesc" placeholder="Couleurs, fleurs aimées, ambiance, nombre de pièces…"></textarea></label>
+  <div class="two"><label>Date<input type="date" id="mDate"></label><label>Lieu<input id="mLieu" placeholder="Ville, salle…"></label></div>
+  <label data-only="wed">Nombre d’invités<input id="mInv" type="number" min="0" placeholder="Ex : 80"></label>
+  <label data-only="occ" id="rubanL">Message sur le ruban ou la carte<input id="mRub" placeholder="Ex : Joyeux anniversaire maman"></label>
+  <label>Budget<select id="mBud"></select></label>
+  <div class="two"><label>Prénom<input id="mNom" placeholder="Ton prénom"></label><label>Téléphone ou e-mail<input id="mTel" placeholder="Pour te répondre"></label></div>
+ </div>
+ <p class="hint" style="margin:0 0 14px">Aucun paiement maintenant : Mimi t’envoie un devis, tu valides si ça te plaît.</p>
+ <button class="cta" id="mSend"><span>Envoyer ma demande</span><span>→</span></button>
+</section>
+<!-- ===== GESTION ===== -->
+<section class="scr" data-g="gestion" data-p="1">
+ <div class="top"><span class="ic"></span><span class="k">Espace Mimi · juin 2027</span><span class="ic"></span></div>
+ <div class="mband"><span>Espace privé de Mimi</span><button data-role="client">Voir côté client</button></div>
+ <h1 class="h1">Comptabilité</h1>
+ <div class="kpi"><small>Ventes du mois</small><b id="kSales">1260 €</b><div class="bars" id="bars"></div><small>1 – 12 juin · Exemple</small></div>
+ <div class="lines"><div class="sum bd"><span>Achats</span><b id="kAch">410 €</b></div><div class="sum bd"><span>Pertes</span><b id="kPer">45 €</b></div><div class="sum bd"><span>Autres frais</span><b id="kFra">125 €</b></div><div class="sum bd"><span>Résultat estimé</span><b id="kRes">680 €</b></div></div>
+ <p class="marge" id="kMarge">Marge estimée · 54 %</p>
+ <button class="addexp" id="addExp"><span style="font-size:20px">+</span> Ajouter une dépense</button>
+ <div class="expform" id="expForm"><select id="expType" style="border:0;border-radius:10px;background:#ecebe7;padding:0 8px;font-size:13px"><option value="ach">Achat</option><option value="per">Perte</option><option value="fra">Frais</option></select><input id="expAmt" type="number" min="0" placeholder="Montant €"><button id="expOk">OK</button></div>
+ <div class="tgtg"><div class="tgh"><span class="tgl">TGTG</span><span><b>Too Good To Go</b><small id="tgSum">Paniers anti-gaspi vendus</small></span><button id="tgAdd">+ Ajouter</button></div>
+ <div class="tgf" id="tgForm"><div class="g2"><label>Date<input id="tgDate" type="date"></label><label>Nombre de paniers<input id="tgN" type="number" min="1" value="3"></label></div>
+ <div class="g2"><label>Prix d’un panier (€)<input id="tgP" type="number" min="0" step="0.5" value="5"></label><label>Tiges utilisées<input id="tgS" type="number" min="0" value="15"></label></div>
+ <label>Contenu<input id="tgC" type="text" placeholder="Ex : roses et lisianthus de la semaine"></label>
+ <button class="cta" id="tgOk" style="position:static;margin-top:10px;height:48px"><span>Enregistrer la vente</span><span>→</span></button></div>
+ <div id="tgList"></div></div>
+</section>
+<section class="scr" data-g="gestion" data-p="2">
+ <div class="top"><span class="ic"></span><span class="k">Espace Mimi</span><span class="ic"></span></div>
+ <div class="mband"><span>Espace privé de Mimi</span><button data-role="client">Voir côté client</button></div>
+ <h1 class="h1">Commandes</h1>
+ <p class="sub">Appuie sur le statut pour passer à l’étape suivante.</p>
+ <div class="ords" id="ords"></div>
+ <p class="sec" style="margin-top:22px">Demandes sur devis</p>
+ <div id="mDem"></div>
+</section>
+<section class="scr" data-g="gestion" data-p="3">
+ <div class="top"><span class="ic"></span><span class="k">Espace Mimi</span><span class="ic"></span></div>
+ <div class="mband"><span>Espace privé de Mimi</span><button data-role="client">Voir côté client</button></div>
+ <h1 class="h1">Disponible</h1>
+ <div class="chips dcats" id="dCats"></div>
+ <p class="sub" id="dSub">Touche une fleur pour modifier son stock, son prix et ses couleurs.</p>
+ <div class="fls" id="fls"></div><div class="fls" id="pls" style="display:none"></div>
+ <div class="edit" style="margin:4px 0 8px" id="editBox"><b id="eName">Renoncule</b><div class="g2"><label>Stock<input id="eStock" type="number" min="0"></label><label>Prix en €<input id="ePrice" type="number" min="0" step="0.5"></label></div><div class="etog"><span>Disponible cette semaine</span><button class="sw-t" id="eOn" aria-label="disponible"></button></div><div style="font-size:13px;margin-top:12px">Couleurs disponibles <small style="color:var(--ink2)">(touche pour activer ou retirer)</small></div><div class="ecols" id="eCols"></div><button class="cta" id="eSave" style="position:static;margin-top:14px;height:50px"><span>Enregistrer</span><span>→</span></button></div>
+</section>
+</template>
+<script>
+const BAG='<svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const BELL='<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const eur=n=>{const r=Math.round(n*100)/100;return (r%1?r.toFixed(2):String(r)).replace('.',',')+' €'};
+const V=(n,c,img)=>({n,c,img,ok:1});
+
+// ---------- data ----------
+const F=[
+ {id:'pavot',name:'Pavot',full:'Pavot d’Islande',price:4,stock:26,img:'th-pavot',type:'pavot',on:true,len:'45 cm',
+  v:[V('Pêche','#ebb48d','fiche-pavot'),V('Blanc','#f3f1ea','fiche-pavot-blanc'),V('Rouille','#c5673a','fiche-pavot-rouille'),V('Saumon','#eba48f','fiche-pavot-saumon')],
+  desc:'Des pétales fins comme du papier de soie, qui s’ouvrent en quelques heures. Il arrive en bouton : c’est là qu’il est le plus joli à regarder éclore.',
+  facts:[['Vase','5 à 7 j'],['Parfum','Léger'],['Saison','Hiver, printemps']],
+  care:['Recoupe 2 cm en biais, puis trempe le bout de la tige 10 secondes dans l’eau très chaude.','Peu d’eau, bien fraîche, changée tous les deux jours.','Loin du soleil direct, des radiateurs et de la corbeille de fruits.','Retire les pétales tombés pour garder l’eau propre.']},
+ {id:'renoncule',name:'Renoncule',full:'Renoncule',price:5,stock:19,img:'th-renoncule',type:'reno',on:true,len:'40 cm',
+  v:[V('Blanc crème','#f6f1e3','fiche-renoncule-blanc'),V('Rose poudré','#efc3c6','fiche-renoncule-rose'),V('Corail','#ee8a6f','fiche-renoncule-corail')],
+  desc:'Des dizaines de pétales serrés en rosace. Elle s’ouvre doucement jour après jour et peut presque doubler de taille.',
+  facts:[['Vase','7 à 10 j'],['Parfum','Aucun'],['Saison','Hiver, printemps']],
+  care:['Recoupe en biais et mets seulement 5 cm d’eau : sa tige creuse ramollit vite.','Change l’eau tous les deux jours.','Place-la au frais, à l’abri des courants d’air chaud.','Elle s’ouvre beaucoup : laisse-lui de la place dans le vase.']},
+ {id:'rose',name:'Rose',full:'Rose',price:3.5,stock:30,img:'th-rose',type:'reno',on:true,len:'50 cm',
+  v:[V('Blanc','#f5f1e8','fiche-rose-blanc'),V('Rose poudré','#efc2c4','fiche-rose-poudre'),V('Rouge','#a3172b','fiche-rose-rouge')],
+  desc:'La fleur classique, choisie pour son parfum et sa tenue. Ses pétales s’ouvrent lentement, du bouton serré à la rose épanouie.',
+  facts:[['Vase','7 à 10 j'],['Parfum','Doux'],['Saison','Toute l’année']],
+  care:['Retire les feuilles qui trempent dans l’eau.','Recoupe 2 cm en biais tous les deux jours.','Eau fraîche avec le sachet nourrissant.','Si la tête penche, recoupe et plonge la tige une heure dans l’eau tiède.']},
+ {id:'cosmos',name:'Cosmos',full:'Cosmos',price:2.5,stock:24,img:'th-cosmos',type:'pavot',on:true,len:'50 cm',
+  v:[V('Rose','#e79bbd','fiche-cosmos-rose'),V('Blanc','#f7f5ef','fiche-cosmos-blanc')],
+  desc:'Une fleur légère et dansante, aux pétales simples. Elle donne du mouvement à un bouquet.',
+  facts:[['Vase','5 à 7 j'],['Parfum','Aucun'],['Saison','Été, automne']],
+  care:['Recoupe en biais à l’arrivée.','Eau fraîche, changée tous les deux jours.','Ses boutons continuent de s’ouvrir dans le vase.','Loin du soleil direct.']},
+ {id:'gypso',name:'Gypsophile',full:'Gypsophile',price:3,stock:15,img:'th-gypso',type:'gyp',on:true,len:'55 cm',
+  v:[V('Blanc','#ffffff','fiche-gypso')],
+  desc:'Un nuage de minuscules fleurs blanches. Il adoucit et remplit un bouquet, et sèche très bien.',
+  facts:[['Vase','10 j'],['Parfum','Léger'],['Saison','Toute l’année']],
+  care:['Recoupe en biais.','Peu d’eau suffit.','Pour le faire sécher, suspends-le tête en bas dans un endroit sec.','Il se garde des mois une fois sec.']},
+ {id:'campanule',name:'Campanule',full:'Campanule',price:3,stock:14,img:'th-campanule',type:'bell',on:true,len:'50 cm',
+  v:[V('Bleu lavande','#9ea6dd','fiche-campanule-bleu'),V('Blanc','#f4f2ec','fiche-campanule-blanc')],
+  desc:'Des clochettes délicates le long de la tige, qui s’ouvrent de bas en haut.',
+  facts:[['Vase','7 j'],['Parfum','Aucun'],['Saison','Printemps, été']],
+  care:['Recoupe en biais à l’arrivée.','Eau fraîche, vase haut.','Retire les clochettes fanées.','Évite le plein soleil.']},
+ {id:'germini',name:'Germini',full:'Germini',price:2,stock:28,img:'th-germini',type:'daisy',on:true,len:'45 cm',
+  v:[V('Jaune','#f4c83a','fiche-germini-jaune'),V('Orange','#ee8b3a','fiche-germini-orange'),V('Rose','#ec9bb0','fiche-germini-rose')],
+  desc:'Le petit gerbera, joyeux et graphique. Ses couleurs franches réveillent un bouquet.',
+  facts:[['Vase','7 à 10 j'],['Parfum','Aucun'],['Saison','Toute l’année']],
+  care:['Peu d’eau (5 cm) : sa tige est duveteuse et pourrit vite.','Recoupe en biais tous les deux jours.','Si la tige se courbe, enroule-la dans du papier et mets-la dans l’eau une heure.','Évite la chaleur.']},
+ {id:'statice',name:'Statice',full:'Statice',price:2.5,stock:20,img:'th-statice',type:'gyp',on:true,len:'50 cm',
+  v:[V('Violet','#8e6fb8','fiche-statice-violet'),V('Blanc','#f3f1ea','fiche-statice-blanc')],
+  desc:'Des petites fleurs papier en grappes. Elle garde ses couleurs en séchant.',
+  facts:[['Vase','2 à 3 sem.'],['Parfum','Aucun'],['Saison','Été']],
+  care:['Peu d’eau suffit.','Recoupe en biais.','Elle sèche toute seule dans le vase, sans perdre sa couleur.','Retire les feuilles du bas.']},
+ {id:'lisianthus',name:'Lisianthus',full:'Lisianthus',price:3.5,stock:16,img:'th-lisianthus',type:'reno',on:true,len:'55 cm',
+  v:[V('Blanc','#f6f3ec','fiche-lisianthus-blanc'),V('Mauve','#b48ec2','fiche-lisianthus-mauve')],
+  desc:'Des fleurs soyeuses comme une rose, plusieurs par tige. Très élégant en mariage.',
+  facts:[['Vase','10 à 14 j'],['Parfum','Aucun'],['Saison','Été, automne']],
+  care:['Recoupe en biais.','Eau fraîche, changée tous les deux jours.','Retire les fleurs fanées pour aider les boutons.','Loin des fruits.']},
+ {id:'tulipe',name:'Tulipe',full:'Tulipe',price:2.5,stock:30,img:'th-tulipe',type:'tulip',on:true,len:'40 cm',
+  v:[V('Rose','#ee9fb3','fiche-tulipe-rose'),V('Blanc','#f6f3ea','fiche-tulipe-blanc')],
+  desc:'Elle continue de grandir et de bouger dans le vase, en se tournant vers la lumière.',
+  facts:[['Vase','5 à 7 j'],['Parfum','Léger'],['Saison','Hiver, printemps']],
+  care:['Eau très fraîche, peu profonde.','Recoupe droit.','Ne la mélange pas tout de suite avec des narcisses.','Tourne le vase chaque jour pour garder les tiges droites.']},
+ {id:'anemone',name:'Anémone',full:'Anémone',price:3,stock:18,img:'th-anemone',type:'pavot',on:true,len:'35 cm',
+  v:[V('Blanc','#f6f4ee','fiche-anemone-blanc'),V('Bordeaux','#7c1530','fiche-anemone-bordeaux')],
+  desc:'Un cœur sombre et des pétales satinés. Elle s’ouvre le jour et se referme le soir.',
+  facts:[['Vase','5 à 7 j'],['Parfum','Aucun'],['Saison','Hiver, printemps']],
+  care:['Peu d’eau, bien fraîche.','Recoupe en biais tous les deux jours.','Elle boit beaucoup : vérifie le niveau d’eau.','Au frais la nuit, elle durera plus longtemps.']},
+ {id:'iris',name:'Iris',full:'Iris',price:3,stock:12,img:'th-iris',type:'iris',on:true,len:'50 cm',
+  v:[V('Violet','#8f86d6','fiche-iris'),V('Blanc','#f4f2ee','fiche-iris-blanc')],
+  desc:'Une fleur graphique au parfum léger. Chaque tige porte plusieurs boutons qui s’ouvrent l’un après l’autre.',
+  facts:[['Vase','4 à 6 j'],['Parfum','Léger'],['Saison','Printemps']],
+  care:['Recoupe en biais dès l’arrivée.','Eau fraîche dans un vase haut.','Retire la fleur fanée pour laisser s’ouvrir le bouton suivant.','Évite le plein soleil.']},
+ {id:'arum',name:'Arum',full:'Arum',price:6,stock:8,img:'th-arum',type:'arum',on:true,len:'55 cm',
+  v:[V('Blanc','#f7f5ee','fiche-arum')],
+  desc:'Une seule fleur sculpturale sur une tige lisse. Très élégant seul, dans un vase haut et étroit.',
+  facts:[['Vase','10 à 14 j'],['Parfum','Aucun'],['Saison','Toute l’année']],
+  care:['Coupe net au couteau : les ciseaux écrasent la tige.','Seulement 5 cm d’eau fraîche.','Ne touche pas la fleur, elle marque facilement.','Recoupe un peu tous les trois jours.']},
+ {id:'mimosa',name:'Mimosa',full:'Mimosa',price:4,stock:0,img:'th-mimosa',type:'gyp',on:false,len:'45 cm',
+  v:[V('Jaune','#f3cf33','fiche-mimosa')],
+  desc:'Des pompons jaunes au parfum sucré, le soleil de l’hiver. Il arrive de janvier à mars.',
+  facts:[['Vase','5 à 7 j'],['Parfum','Fort'],['Saison','Janvier à mars']],
+  care:['Trempe les tiges dans l’eau chaude à l’arrivée.','Brumise les pompons, ils aiment l’humidité.','Loin du chauffage.','Il sèche joliment une fois défraîchi.']}];
+const byId=id=>F.find(f=>f.id===id);
+// ---- v8 : catalogue de Mimi ----
+const addV=(id,a)=>{const f=byId(id);a.forEach(x=>f.v.push(V(...x)))};
+const CF=['Recoupe 2 cm en biais avant de mettre en vase.','Eau fraîche, changée tous les deux jours.','Loin du soleil direct et des radiateurs.'];
+const NF=(id,name,price,type,len,v,desc,grp,extra)=>F.push(Object.assign({id,name,full:name,price,stock:20,img:'th-'+id,type,on:true,len,v:v.map(x=>V(...x)),desc,facts:[['Vase','7 à 10 j'],['Parfum','Léger'],['Saison','Toute l’année']],care:CF,grp},extra||{}));
+addV('rose',[['Rose corail','#f2736a','fiche-rose-corail'],['Orange','#f08a3c','fiche-rose-orange'],['Crème bordé de rose','#f5e3d6','fiche-rose-creme-borde']]);
+addV('renoncule',[['Fuchsia','#d63a7f','fiche-renoncule-fuchsia'],['Jaune','#f4c63d','fiche-renoncule-jaune'],['Orange','#f08a3c','fiche-renoncule-orange']]);
+addV('lisianthus',[['Violet','#6b3fa0','fiche-lisianthus-violet'],['Rose','#f1a7c0','fiche-lisianthus-rose'],['Blanc strié de rose','#f6dde4','fiche-lisianthus-strie'],['Blanc bordé de violet','#e8def0','fiche-lisianthus-borde']]);
+addV('gypso',[['Rose','#f4b6c8','fiche-gypso-rose'],['Fuchsia','#e0408a','fiche-gypso-fuchsia']]);
+addV('statice',[['Mauve','#b48ac0','fiche-limonium-mauve'],['Lilas','#c9b3df','fiche-limonium-lilas'],['Rose pâle','#f3d3dc','fiche-limonium-rosepale'],['Blanc crème','#f3ecdc','fiche-limonium-creme']]);
+byId('statice').full='Limonium (statice)';byId('statice').name='Limonium';
+NF('minirose','Mini-rose',2.5,'reno','40 cm',[['Rose pâle','#f6c9cf','fiche-minirose-rosepale'],['Rouge et jaune','#e0573a','fiche-minirose-bicolore']],'La rose branchue : plusieurs petites roses sur une même tige, parfaite pour donner du volume.','Fleurs',{full:'Mini-rose'});
+{const g=byId('germini');g.name='Gerbera';g.full='Gerbera';g.desc='Une grande marguerite colorée et joyeuse (le germini est sa version mini), qui tient longtemps en vase.';addV('germini',[['Rose fuchsia','#e0408a','fiche-gerbera-fuchsia'],['Rouge et jaune','#e65a2e','fiche-gerbera-bicolore']]);}
+NF('oeillet','Œillet',2,'reno','50 cm',[['Bordeaux','#7a1730','fiche-oeillet-bordeaux'],['Violet mauve','#9a6aa8','fiche-oeillet-mauve'],['Fuchsia','#d63a7f','fiche-oeillet-fuchsia'],['Vert anis','#c8d96a','fiche-oeillet-anis'],['Blanc bordé de rose','#f6e1e6','fiche-oeillet-borde']],'Des pétales froissés et un parfum poivré. L’œillet tient très longtemps en vase.','Fleurs',{facts:[['Vase','10 à 15 j'],['Parfum','Poivré'],['Saison','Toute l’année']]});
+NF('giroflee','Giroflée',3,'gyp','45 cm',[['Lilas','#c3a6d8','fiche-giroflee-lilas'],['Blanche','#f4f0e6','fiche-giroflee-blanc']],'Des épis de petites fleurs au parfum sucré et épicé.','Fleurs',{facts:[['Vase','5 à 7 j'],['Parfum','Fort'],['Saison','Hiver, printemps']]});
+NF('santini','Chrysanthème Santini',2,'reno','45 cm',[['Bordeaux foncé','#5e1226','fiche-santini-bordeaux']],'De petits pompons ronds et denses, très chic en bordeaux.','Fleurs',{facts:[['Vase','10 à 15 j'],['Parfum','Aucun'],['Saison','Automne, hiver']]});
+NF('gentiane','Gentiane',3.5,'bell','45 cm',[['Bleu violet','#4b4fb0','fiche-gentiane-bleu']],'Des clochettes d’un bleu intense, comme en montagne.','Fleurs');
+NF('jacinthe','Jacinthe',3,'bell','30 cm',[['Bleue','#6f7fd0','fiche-jacinthe-bleu'],['Blanche','#f4f1ea','fiche-jacinthe-blanc'],['Rose','#f2a9c2','fiche-jacinthe-rose']],'Un épi de clochettes très parfumé, qui annonce le printemps.','Fleurs',{facts:[['Vase','5 à 7 j'],['Parfum','Très fort'],['Saison','Hiver, printemps']]});
+NF('chou','Chou d’ornement',4,'reno','40 cm',[['Violet et vert','#8a5a9a','fiche-chou-violet']],'Une rosace de feuilles violettes et vertes, graphique et originale.','Fleurs',{facts:[['Vase','10 à 15 j'],['Parfum','Aucun'],['Saison','Automne, hiver']]});
+byId('gypso').grp='Garnitures';byId('statice').grp='Garnitures';
+NF('wax','Wax flower',2.5,'gyp','45 cm',[['Rose','#f4b3c6','fiche-wax-rose'],['Rose foncé','#d9668f','fiche-wax-rosefonce'],['Fuchsia','#cf2f7a','fiche-wax-fuchsia']],'La fleur de cire : de petites étoiles sur des tiges fines, au parfum citronné.','Garnitures',{full:'Wax flower'});
+NF('solidago','Solidago',2,'gyp','60 cm',[['Jaune','#d7d24a','fiche-solidago']],'Des plumeaux jaune vif qui illuminent un bouquet.','Garnitures');
+NF('eryngium','Éryngium',3,'gyp','50 cm',[['Bleu acier','#7b93b0','fiche-eryngium-acier'],['Bleu violet','#6a6ab8','fiche-eryngium-violet']],'Le chardon décoratif bleu métallique, qui sèche aussi très bien.','Garnitures',{full:'Éryngium'});
+NF('eucalyptus','Eucalyptus cinerea',2,'leaf','50 cm',[['Vert argenté','#a9bdb0','fiche-feuil-eucalyptus']],'Des feuilles rondes vert argenté, au parfum frais.','Feuillages');
+NF('eucalong','Eucalyptus feuilles longues',2,'leaf','55 cm',[['Vert gris','#9aab9c','fiche-feuil-eucalong']],'Un eucalyptus aux feuilles allongées, léger et souple.','Feuillages');
+NF('aspidistra','Aspidistra',1.5,'leaf','50 cm',[['Vert foncé brillant','#2f5a35','fiche-feuil-aspidistra']],'Une grande feuille vert foncé, brillante, pour structurer.','Feuillages');
+NF('feuilrosier','Feuillage de rosier',1,'leaf','40 cm',[['Vert foncé','#355e3a','fiche-feuil-rosier']],'Le feuillage des rosiers, pour accompagner les roses.','Feuillages');
+NF('dore','Feuillage doré',2.5,'leaf','45 cm',[['Doré','#d4b24c','fiche-feuil-dore']],'Des feuilles métallisées dorées, pour les bouquets de fête.','Feuillages');
+addV('anemone',[['Violet','#5b3a8c','fiche-anemone-violet'],['Mauve','#a77fb8','fiche-anemone-mauve'],['Prune foncé','#3a1a2e','fiche-anemone-prune'],['Rose fuchsia','#d63a7f','fiche-anemone-fuchsia'],['Rose clair','#f4c3cf','fiche-anemone-roseclair'],['Blanc et rose','#f6dfe6','fiche-anemone-bicolore'],['Blanc crème','#f5efe0','fiche-anemone-creme']]);
+addV('lisianthus',[['Rose ancien','#d9a0a8','fiche-lisianthus-rose-ancien'],['Rose poudré','#f2c6cc','fiche-lisianthus-poudre']]);
+addV('germini',[['Rose magenta','#c2246e','fiche-germini-magenta']]);
+addV('renoncule',[['Pêche','#f5b48e','fiche-renoncule-peche'],['Saumon','#ef9a80','fiche-renoncule-saumon'],['Rouge','#c3222c','fiche-renoncule-rouge']]);
+addV('tulipe',[['Jaune','#f4c63d','fiche-tulipe-jaune'],['Rouge','#c3222c','fiche-tulipe-rouge']]);
+addV('giroflee',[['Mauve','#a77fb8','fiche-giroflee-mauve']]);
+addV('oeillet',[['Rouge foncé','#8e1525','fiche-oeillet-rouge'],['Blanc bordé de rouge','#f6e1e1','fiche-oeillet-borde-rouge'],['Violet prune','#5e2a4f','fiche-oeillet-prune']]);
+addV('statice',[['Rose','#f1a7c0','fiche-statice-rose'],['Jaune pâle','#f3e39a','fiche-statice-jaune']]);
+addV('gypso',[['Rose magenta','#c2246e','fiche-gypso-magenta']]);
+addV('solidago',[['Vert jaunâtre','#c9cf5a','fiche-solidago-vert']]);
+addV('eucalyptus',[['Vert naturel','#7f9a7e','fiche-eucalyptus-vert'],['Doré','#c9a24a','fiche-eucalyptus-dore']]);
+NF('alstro','Alstroemeria',2.5,'alstro','50 cm',[['Rose saumon','#f0a08a','fiche-alstro-saumon'],['Crème et rose','#f5dcd6','fiche-alstro-creme-rose'],['Vert crème','#dfe5c2','fiche-alstro-vert-creme']],'Le lys des Incas, en version double : plein de petites fleurs tachetées qui tiennent jusqu’à deux semaines.','Fleurs',{full:'Alstroemeria double',facts:[['Vase','10 à 14 j'],['Parfum','Aucun'],['Saison','Toute l’année']]});
+NF('lys','Lys',5,'lys','70 cm',[['Rose','#f1a7c0','fiche-lys-rose'],['Blanc crème','#f5efe0','fiche-lys-blanc']],'De grandes fleurs étoilées au parfum puissant. Les boutons s’ouvrent un à un.','Fleurs',{facts:[['Vase','8 à 12 j'],['Parfum','Fort'],['Saison','Toute l’année']]});
+NF('chrysan','Chrysanthème',3,'chrysan','60 cm',[['Rose corail','#f08a7a','fiche-chrysan-corail'],['Rose et crème','#f3d4d0','fiche-chrysan-bicolore']],'Une grosse tête ronde aux pétales serrés, généreuse et très solide en vase.','Fleurs',{full:'Chrysanthème à grosse tête',facts:[['Vase','2 à 3 sem.'],['Parfum','Léger'],['Saison','Automne, hiver']]});
+NF('lagurus','Lagurus',1.5,'lagurus','50 cm',[['Rouge','#b8323a','fiche-lagurus-rouge']],'La queue de lièvre : un petit plumeau doux et teinté qui apporte du mouvement.','Feuillages',{full:'Lagurus (queue de lièvre)'});
+NF('fougere','Fougère décorative',2,'fougere','50 cm',[['Blanche','#efece4','fiche-fougere-blanche']],'Une fougère stabilisée et teintée en blanc, très graphique.','Feuillages');
+NF('genet','Genêt décoratif',2,'genet','60 cm',[['Rouge','#c3222c','fiche-genet-rouge'],['Bordeaux','#7a1730','fiche-genet-bordeaux']],'De fines tiges couvertes de petites boules colorées, pour une touche légère.','Feuillages');
+NF('branche','Branches tortueuses',3,'branche','70 cm',[['Bois naturel','#8a6a4a','fiche-branche-naturel'],['Cuivré','#b8733a','fiche-branche-cuivre']],'Des branches vrillées qui donnent de la hauteur et du caractère au bouquet.','Feuillages');
+NF('paon','Plume de paon',2,'paon','60 cm',[['Bleu turquoise','#2a9aa8','fiche-paon-turquoise'],['Vert','#4f8a4a','fiche-paon-vert'],['Brun doré','#a8823a','fiche-paon-brun']],'Une vraie plume de paon pour un bouquet original et lumineux.','Feuillages');
+F.forEach(f=>{if(!f.grp)f.grp='Fleurs'});
+
+const BQC=['Recoupe les tiges en biseau en arrivant.','Eau fraîche dans un vase propre, change-la tous les 2 jours.','Loin du soleil direct, du chauffage et des fruits.'];
+const SEC=['Loin de l’humidité et du soleil direct.','Pas d’eau dans le vase.','Dépoussière d’un coup de sèche-cheveux à froid.'];
+const PL=['Lumière vive, sans soleil direct.','Arrose quand la terre est sèche en surface.','Essuie les feuilles de temps en temps.'];
+const TER=['Lumière douce, jamais en plein soleil.','Ouvre 10 min si la buée reste plusieurs jours.','Un peu d’eau tous les 2 à 3 mois.'];
+const PROD=[
+ {id:'bulle-grenat',cat:1,name:'Bulle Grenat',price:35,img:'crea-bulle-grenat',pp:1,care:BQC,sub:'Création de Mimi',desc:'Roses corail, alstroemères, œillets rouges, gypsophile. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Bouquets bulle'},
+ {id:'bulle-arcenciel',cat:1,name:'Bulle Arc-en-ciel',price:39,img:'crea-bulle-arcenciel',pp:1,care:BQC,sub:'Création de Mimi',desc:'Renoncules, mini-roses, œillets, lisianthus, wax flower. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Bouquets bulle'},
+ {id:'bulle-hiver',cat:1,name:'Bulle d’Hiver',price:35,img:'crea-bulle-hiver',pp:1,care:BQC,sub:'Création de Mimi',desc:'Tulipes blanches, œillet bordé, scabieuses, gypsophile. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Bouquets bulle'},
+ {id:'bulle-douceur',cat:1,name:'Bulle Douceur',price:37,img:'crea-bulle-douceur',pp:1,care:BQC,sub:'Création de Mimi',desc:'Renoncule blanche, mini-roses orange, œillets, wax flower. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Bouquets bulle'},
+ {id:'bulle-automne',cat:1,name:'Bulle d’Automne',price:36,img:'crea-bulle-automne',pp:1,care:BQC,sub:'Création de Mimi',desc:'Gerbera, mini-roses, blé doré, pommes de pin, chardons. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Bouquets bulle'},
+ {id:'boite-lys',cat:1,name:'Boîte Lys',price:42,img:'crea-boite-lys',pp:1,care:BQC,sub:'Création de Mimi',desc:'Lys, lisianthus, roses rouges, alstroemère, limonium. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Boîtes fleuries'},
+ {id:'boite-etoile',cat:1,name:'Boîte Étoile',price:34,img:'crea-boite-etoile',pp:1,care:BQC,sub:'Création de Mimi',desc:'Gerbera fuchsia, roses, gypsophile coloré, solidago. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Boîtes fleuries'},
+ {id:'boite-etoile-rouge',cat:1,name:'Boîte Étoile rouge',price:38,img:'crea-boite-etoile-rouge',pp:1,care:BQC,sub:'Création de Mimi',desc:'Roses rouges, renoncule orange, chardons, gypsophile. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Boîtes fleuries'},
+ {id:'compo-sac',cat:1,name:'Le Sac fleuri',price:55,img:'crea-compo-sac',pp:1,care:BQC,sub:'Création de Mimi',desc:'Chrysanthèmes santini, gypsophile, orchidée, anse de romarin. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Compositions'},
+ {id:'compo-fete',cat:1,name:'Composition de fête',price:49,img:'crea-compo-fete',pp:1,care:BQC,sub:'Création de Mimi',desc:'Orchidées, roses orange, alstroemères, ilex, sapin, sur ardoise. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Compositions'},
+ {id:'compo-buche',cat:1,name:'Bûche fleurie',price:45,img:'crea-compo-buche',pp:1,care:BQC,sub:'Création de Mimi',desc:'Roses rouges, orchidées, santini, éryngium, sur ardoise. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Compositions'},
+ {id:'compo-table',cat:1,name:'Centre de table doré',price:65,img:'crea-compo-table',pp:1,care:BQC,sub:'Création de Mimi',desc:'Roses rouges, lisianthus, gypsophile, feuillages dorés. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Compositions'},
+ {id:'compo-couronne',cat:1,name:'Couronne d’automne',price:52,img:'crea-compo-couronne',pp:1,care:BQC,sub:'Création de Mimi',desc:'Chrysanthème, santini, orchidées, ilex, feuillages dorés. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Compositions'},
+ {id:'compo-duo',cat:1,name:'Duo bûche et boule',price:48,img:'crea-compo-duo',pp:1,care:BQC,sub:'Création de Mimi',desc:'Lisianthus violets, orchidées, gypsophile rose, eucalyptus. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Compositions'},
+ {id:'compo-nid',cat:1,name:'Nid de Noël',price:58,img:'crea-compo-nid',pp:1,care:BQC,sub:'Création de Mimi',desc:'Anthurium, œillets, blé doré, feuillages dorés, sapin. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Compositions'},
+ {id:'compo-pot',cat:1,name:'Pot de Noël',price:55,img:'crea-compo-pot',pp:1,care:BQC,sub:'Création de Mimi',desc:'Orchidée, roses, œillets anis, ilex, coton, sapin. Une création de Mimi, chaque pièce est unique : les fleurs peuvent varier selon l’arrivage.',grp:'Compositions'},
+ {id:'boite-envoi',cat:2,grp:'Envoi par la poste',name:'Boîte d’envoi bouquet',price:4,img:'acc-boite-envoi',sub:'Boîte olive « fleurs de saison »',cut:1,desc:'La boîte qui protège ton bouquet pendant le transport. Ajoutée automatiquement pour un envoi par la poste.'},
+{id:'boite-envoi-plante',cat:2,grp:'Envoi par la poste',name:'Boîte d’envoi plante',price:5,img:'acc-boite-envoi-plante',sub:'Calage du pot, ouverture facile',cut:1,desc:'Pour envoyer une plante ou un terrarium sans casse.'},
+{id:'tote',cat:2,grp:'Accessoires',name:'Tote bag mimi',price:15,img:'acc-tote',sub:'Coton épais, logo brodé',cut:1,desc:'Le tote mimi sunflower, pour le marché et tout le reste.'},
+ {id:'sac',cat:2,name:'Sac cadeau',price:2,img:'acc-sac',sub:'Papier, poignées ruban',cut:1,desc:'Pour emporter ton bouquet joliment.'},
+ {id:'papier',cat:2,name:'Papier de soie',price:1.5,img:'acc-papier',sub:'Imprimé fleurs mimi',cut:1,desc:'Le papier qui emballe les bouquets de Mimi.'},
+ {id:'boite',cat:2,name:'Boîte cadeau',price:6,img:'acc-boite',sub:'Pour un petit bouquet',cut:1,desc:'Une boîte pour offrir un petit bouquet.'},
+ {id:'ruban',cat:2,name:'Ruban mimi sunflower',price:3,img:'acc-ruban',sub:'1 mètre, imprimé',cut:1,desc:'Le ruban imprimé mimi sunflower.'},
+ {id:'stickers',cat:2,name:'Autocollants',price:4,img:'acc-stickers',sub:'Planche de stickers',cut:1,desc:'Les stickers mimi, à coller partout.'},
+ {id:'carte',cat:2,name:'Carte petit mot',price:2,img:'acc-carte',sub:'Écrite à la main par Mimi',cut:1,desc:'Mimi écrit ton petit mot à la main.'},
+ {id:'vase',cat:2,name:'Vase en verre',price:12,img:'vase',sub:'Soufflé, 18 cm',desc:'Un vase en verre soufflé pour ton bouquet.'},
+ {id:'sec-pampa',cat:3,name:'Bouquet Pampa',price:29,img:'sec-pampa',pp:1,sub:'Pampa, blé, lunaria',desc:'Un bouquet séché tons crème et sable, noué d’un ruban.',care:SEC},
+ {id:'sec-rose',cat:3,name:'Bouquet Poudré',price:32,img:'sec-rose',pp:1,sub:'Hortensia, statice, gypso',desc:'Des tons rose poudré qui durent toute l’année.',care:SEC},
+ {id:'sec-bordeaux',cat:3,name:'Bouquet Bordeaux',price:30,img:'sec-bordeaux',pp:1,sub:'Bordeaux et lavande',desc:'Un bouquet séché profond, bordeaux et lavande.',care:SEC},
+ {id:'sec-olive',cat:3,name:'Bouquet Olive',price:34,img:'sec-olive',pp:1,sub:'Eucalyptus, ruscus, chardons',desc:'Des verts doux et du crème, pour un intérieur apaisé.',care:SEC},
+ {id:'lavande',cat:3,name:'Lavande séchée',price:9,img:'lavande-sechee',pp:1,sub:'Botte nouée',desc:'Une botte de lavande séchée, parfumée.',care:SEC},
+ {id:'gypsosec',cat:3,name:'Gypsophile séchée',price:11,img:'gypso-seche',pp:1,sub:'Botte nouée',desc:'Un nuage de gypsophile séchée.',care:SEC},
+ {id:'olivier',cat:4,name:'Petit olivier',price:24,img:'olivier',pp:1,sub:'Pot en terre cuite',grp:'Plantes',desc:'Un petit olivier pour la lumière du sud.',care:['Plein soleil.','Arrose quand la terre est sèche sur 3 cm.','Il supporte le froid léger.']},
+ {id:'monstera',cat:4,name:'Monstera',price:29,img:'plante-monstera',pp:1,sub:'Pot terre cuite',grp:'Plantes',desc:'La plante aux grandes feuilles découpées.',care:PL},
+ {id:'pilea',cat:4,name:'Pilea',price:14,img:'plante-pilea',pp:1,sub:'Plante à monnaie',grp:'Plantes',desc:'Des petites feuilles rondes, facile à vivre.',care:PL},
+ {id:'calathea',cat:4,name:'Calathea',price:22,img:'plante-calathea',pp:1,sub:'Feuillage graphique',grp:'Plantes',desc:'Des feuilles dessinées qui se replient le soir.',care:['Lumière douce, sans soleil direct.','Terre toujours légèrement humide.','Brumise les feuilles.']},
+ {id:'ficus',cat:4,name:'Ficus lyrata',price:35,img:'plante-ficus',pp:1,sub:'Jeune plant',grp:'Plantes',desc:'Le figuier lyre, de grandes feuilles en violon.',care:PL},
+ {id:'pothos',cat:4,name:'Pothos',price:16,img:'plante-pothos',pp:1,sub:'Retombant',grp:'Plantes',desc:'Parfait en hauteur, ses tiges retombent joliment.',care:PL},
+ {id:'succulente',cat:4,name:'Plante grasse',price:8,img:'succulente',pp:1,sub:'Pot en céramique',grp:'Plantes',desc:'Une petite plante grasse sans souci.',care:['Beaucoup de lumière.','Arrose peu, une fois toutes les 2 à 3 semaines.']},
+ {id:'terra-bocal',cat:4,name:'Terrarium bocal',price:39,img:'terra-bocal',pp:1,sub:'Mousse et fougère',grp:'Terrariums',desc:'Un petit monde fermé qui vit presque tout seul.',care:TER},
+ {id:'terra-geo',cat:4,name:'Terrarium géométrique',price:45,img:'terra-geo',pp:1,sub:'Verre et laiton',grp:'Terrariums',desc:'Des succulentes dans une cage de verre et laiton.',care:['Lumière vive.','Quelques gouttes d’eau au pied, une fois par mois.']},
+ {id:'terra-bouteille',cat:4,name:'Terrarium bouteille',price:32,img:'terra-bouteille',pp:1,sub:'Bouchon liège',grp:'Terrariums',desc:'Un jardin miniature dans une bouteille.',care:TER}];
+const byP=id=>PROD.find(p=>p.id===id);
+const BDJ={price:36,desc:'Pavots, iris, renoncules et gypsophile'};
+let cart={}, loose={}, bdj=0, extras={}, sel='pavot', selV=0, MAX=24;
+let likes=new Set(['mimosa','renoncule']), notifs=[], role='client';
+const MK=[
+ {id:'mar',day:'Mercredi',d:9,hrs:'8 h – 12 h',town:'Marcillac',place:'Marché du mercredi',stand:'Stand de Mimi · Place du marché',img:'marche-marcillac'},
+ {id:'lou',day:'Vendredi',d:11,hrs:'8 h – 13 h',town:'Lourdes',place:'Devant les halles',stand:'Stand 12 · Devant les halles',img:'marche-lourdes'},
+ {id:'vic',day:'Samedi',d:12,hrs:'8 h – 13 h',town:'Vic-en-Bigorre',place:'Marché du samedi',stand:'Stand de Mimi · Centre-ville',img:'marche-vic'}];
+let mk='lou', mode='marche', slot='';
+const MODES=[
+ {id:'marche',n:'Retrait au marché',fee:0,ic:'<svg viewBox="0 0 48 48"><path d="M8 18h32l-3-8H11zM8 18c0 3 2 5 4.5 5S17 21 17 18c0 3 2 5 4.5 5S26 21 26 18c0 3 2 5 4.5 5S35 21 35 18c0 3 2 5 5 5M11 23v15h26V23M11 30h26M16 38v-5h16v5"/></svg>'},
+ {id:'atelier',n:'Retrait à l’atelier',fee:0,ic:'<svg viewBox="0 0 48 48"><path d="M9 22 24 9l15 13v17H9zM17 39V26a7 7 0 0 1 14 0v13M24 36v-7m0 3c-3 0-4-3-4-5 3 0 4 2 4 5zm0 0c3 0 4-3 4-5-3 0-4 2-4 5z"/></svg>'},
+ {id:'livraison',n:'Livraison à domicile',fee:5,ic:'<svg viewBox="0 0 48 48"><path d="M6 14h22v19H6zM28 20h7l6 7v6H28M7 24h10m-3-4 3 4-3 4"/><circle cx="14" cy="35" r="3.5"/><circle cx="34" cy="35" r="3.5"/></svg>'},
+ {id:'poste',n:'Envoi par la poste',fee:9.9,ic:'<svg viewBox="0 0 48 48"><path d="M8 17 24 9l16 8v16l-16 8-16-8zM8 17l16 8 16-8M24 25v16M16 13l16 8"/></svg>'}];
+const mkDay=m=>m.day+' '+m.d+' juin';
+let day='';
+const WD=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],MO=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const dStr=d=>WD[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()];
+let calY,calMo,selD=null;
+function dayOk(d){const t=new Date();t.setHours(0,0,0,0);if(d<=t)return false;const lim=new Date(t);lim.setDate(lim.getDate()+70);if(d>lim)return false;
+ if(mode==='marche'){const m=MK.find(x=>x.id===mk);return WD[d.getDay()]===m.day}return mode==='poste'?d.getDay()%6!==0:d.getDay()!==0}
+function calInit(){const t=new Date();if(!selD||!dayOk(selD)){selD=null;day='';slot=''}const b=selD||t;calY=b.getFullYear();calMo=b.getMonth();drawCal()}
+function drawCal(){const f=new Date(calY,calMo,1),n=new Date(calY,calMo+1,0).getDate(),off=(f.getDay()+6)%7,t=new Date();
+ $('#calM').textContent=MO[calMo]+' '+calY;$('#calPrev').disabled=calY===t.getFullYear()&&calMo===t.getMonth();
+ let h='';for(let i=0;i<off;i++)h+='<span></span>';
+ for(let i=1;i<=n;i++){const d=new Date(calY,calMo,i),ok=dayOk(d),on=selD&&d.getTime()===selD.getTime();h+=`<button data-cd="${i}" class="${ok?'ok':''} ${on?'on':''}" ${ok?'':'disabled'}>${i}</button>`}
+ $('#calD').innerHTML=h;const m=MK.find(x=>x.id===mk);
+ $('#calNote').textContent=mode==='marche'?'Marché de '+m.town+' : seuls les '+m.day.toLowerCase()+'s sont possibles.':mode==='poste'?'Mimi poste ton colis du lundi au vendredi.':mode==='livraison'?'Livraison du lundi au samedi, de 15 h à 18 h.':'Retrait à l’atelier du lundi au samedi, l’après-midi.';
+ $('#hBox').style.display=selD&&mode!=='poste'?'':'none';$('#calH').textContent=mode==='poste'?'Quel jour d’envoi ?':'Quel jour ?';SLOTS=mode==='marche'?SLOTS_M:mode==='livraison'?SLOTS_L:SLOTS_A;
+ $('#slots').innerHTML=SLOTS.map(s=>`<button class="${s===slot?'on':''}" data-s="${s}">${s}</button>`).join('')}
+const SLOTS_M=['9h','9h30','10h','10h30','11h','11h30','12h'],SLOTS_A=['15h','15h30','16h','16h30'],SLOTS_L=['15h','15h30','16h','16h30','17h','17h30','18h'];let SLOTS=SLOTS_M;const ZONES=[['Moins de 10 km',5],['10 à 20 km',10],['20 à 30 km',15]];let zone=0;
+let acc={sales:1260,ach:410,per:45,fra:125};
+const ORDS=[{no:1042,tot:44,mode:'Livraison à domicile',s:0,det:'Bouquet composé · 10 tiges · samedi 12 juin, 16 h – 17 h'},
+ {no:1041,tot:36,mode:'Retrait au marché',s:1,det:'Bouquet du jour · Lourdes, vendredi 11 juin, 9 h – 10 h'},
+ {no:1040,tot:25,mode:'Retrait à l’atelier',s:2,det:'Tiges à l’unité · 6 renoncules · réglé en espèces'}];
+ORDS[0].it=[{k:'Bouquet composé',l:['3 × Renoncule blanche','2 × Rose corail','2 × Lisianthus violet','2 × Gypsophile blanc','1 × Eucalyptus cinerea']}];
+ORDS[1].it=[{k:'Bouquet du jour',l:['Bouquet de saison préparé par Mimi']}];
+ORDS[2].it=[{k:'Fleurs à l’unité',l:['4 × Renoncule rose poudré','2 × Renoncule fuchsia']}];
+const ST=['À préparer','À retirer','Terminée'];
+function orderItems(){const it=[];if(bdj)it.push({k:'Bouquet du jour'+(bdj>1?' × '+bdj:''),l:['Bouquet de saison préparé par Mimi']});
+ if(stems())it.push({k:'Bouquet composé · '+pl(stems(),'tige'),l:Object.entries(cart).map(([k,v])=>v+' × '+kf(k).name+' '+kv(k).n.toLowerCase())});
+ const lo=Object.entries(loose);if(lo.length)it.push({k:'Fleurs à l’unité',l:lo.map(([k,v])=>v+' × '+kf(k).name+' '+kv(k).n.toLowerCase())});
+ const ex=Object.entries(extras);if(ex.length)it.push({k:'Produits',l:ex.map(([k,v])=>v+' × '+byP(k).name)});return it}
+const itHTML=o=>(o.it||[]).map(x=>`<div class="oit"><span class="otag">${x.k}</span><ul>${x.l.map(y=>`<li>${y}</li>`).join('')}</ul></div>`).join('');
+const HIST=[{no:987,d:'14 mai',l:'Bouquet du jour',t:36},{no:912,d:'2 avril',l:'Bouquet composé · 12 tiges',t:41}];
+let edit='renoncule', myOrder={no:1042,mode:'livraison',when:'Samedi 12 juin · 16 h – 17 h',tot:44};
+
+// ---------- mount + navigation ----------
+const tpl=document.getElementById('tpl').innerHTML.replaceAll('%BAG%',BAG).replaceAll('%HEART%',HEART);
+const holder=document.createElement('div');holder.innerHTML=tpl;
+const APP=$('#app');
+[...holder.querySelectorAll('.scr')].forEach(sc=>APP.insertBefore(sc,$('#gtab')));
+$$('.ic').forEach(b=>{if(b.innerHTML.includes('M6 8h12l-1 12H7z')){b.classList.add('bagb');b.insertAdjacentHTML('beforeend','<b class="bc"></b>')}});
+let cur='',stack=[];const SCR={};
+function tabOf(t,p){if(t==='boutique'||t==='mesure')return 0;if(t==='composition')return p==1?1:p==3?2:-1;if(t==='reception')return p==1?2:-1;if(t==='espace'||t==='suivi')return 3;return -1}
+function render(t,p,dir){const key=t+':'+p;const sc=$(`.scr[data-g="${t}"][data-p="${p}"]`);if(!sc)return;
+ const old=$('.scr.on');if(old&&cur)SCR[cur]=old.scrollTop;
+ $$('.scr.on').forEach(x=>x.classList.remove('on','in-f','in-b'));
+ sc.classList.add('on');if(dir)sc.classList.add(dir==='b'?'in-b':'in-f');const keep=dir==='b'&&SCR[key];sc.scrollTop=keep?SCR[key]:0;cur=key;
+ const isM=t==='gestion';
+ const tg=tabOf(t,p);$$('#gtab button').forEach(b=>b.classList.toggle('on',+b.dataset.tg===tg));
+ $$('#mtab button').forEach(b=>b.classList.toggle('on',isM&&+b.dataset.mg===+p));
+ $('#gtab').classList.toggle('hide',isM||sc.classList.contains('notab'));$('#mtab').classList.toggle('hide',!isM);closeSheet();
+ if(t==='composition'&&p==1)drawBq();if(t==='gestion'&&p==2)mDem();if(t==='mesure')drawMes();if(t==='suivi')suivi();if(t==='espace')espace();fitFz();if(keep)requestAnimationFrame(()=>sc.scrollTop=SCR[key])}
+function go(t,p){p=+p||1;if(cur===t+':'+p)return;stack.push(t+':'+p);render(t,p,'f')}
+function goTab(t,p){p=+p||1;stack=[t+':'+p];render(t,p,'f')}
+function back(){if(stack.length>1){stack.pop();const [t,p]=stack[stack.length-1].split(':');render(t,+p,'b')}else goTab('boutique',1)}
+function setRole(r){role=r;$$('#roleSw button').forEach(b=>b.classList.toggle('on',b.dataset.role===r));
+ if(r==='mimi'){dcats();tgDraw();ords();mDem();accDraw();goTab('gestion',1)}else{news();drawCat(catI);goTab(notifs.some(n=>n.nw)?'espace':'boutique',1);if(notifs.some(n=>n.nw))toast('Nouvelle notification')}}
+document.addEventListener('click',e=>{let g;
+ if(g=e.target.closest('.bk')){back();return}
+ if(g=e.target.closest('[data-role]')){setRole(g.dataset.role);return}
+ if(g=e.target.closest('[data-like]')){e.stopPropagation();toggleLike(g.dataset.like);return}
+ if(g=e.target.closest('[data-tab]')){const [t,p]=g.dataset.tab.split(':');goTab(t,p);return}
+ if(g=e.target.closest('[data-cat]')){openCat(+g.dataset.cat);return}
+ if(g=e.target.closest('[data-fiche]')){openFiche(g.dataset.fiche);return}
+ if(g=e.target.closest('[data-go]')){const [t,p]=g.dataset.go.split(':');go(t,p)}},true);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function fitFz(){$$('.scr.on .fz').forEach(z=>{const W=APP.clientWidth,H=APP.clientHeight;const k=Math.max(W/380,H/756);z.style.transform=`translate(-50%,-50%) scale(${k})`})}
+function fit(){if(innerWidth>520){const k=Math.min(1,(innerHeight-48)/844,(innerWidth-24)/410);APP.style.transform=`scale(${k})`}else APP.style.transform='';fitFz()}
+addEventListener('resize',fit);
+
+// ---------- likes + notifications ----------
+function toggleLike(id){const f=byId(id);if(likes.has(id)){likes.delete(id);toast(f.name+' retiré'+(f.name.endsWith('e')?'e':'')+' de tes favoris')}else{likes.add(id);toast(f.on?f.name+' ajouté'+' à tes favoris':'On te prévient dès que '+f.name.toLowerCase()+' revient')}
+ $$(`[data-like="${id}"]`).forEach(b=>b.classList.toggle('on',likes.has(id)));if(cur==='espace:1')espace()}
+function likeBtn(id){return `<span class="likeb ${likes.has(id)?'on':''}" data-like="${id}" role="button" aria-label="j’aime">${HEART}</span>`}
+function notify(t,d,id){notifs.unshift({t,d,id,nw:true});$('#espDot').classList.add('on')}
+
+// ---------- sheet ----------
+function openSheet(k,t,html){$('#shK').textContent=k;$('#shT').textContent=t;$('#shB').innerHTML=html;$('#sheet').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==='shX')closeSheet()});
+
+// ---------- accueil ----------
+const CATS=[['Fleurs','<path d="M24 41V25M24 35c-4.5 0-7.5-3-8-7 4.5.4 7.5 3 8 7zM24 31c3-.5 5.5-3 6-6-3.5.3-5.5 2.6-6 6zM18 12.5c0 7 2.4 12.5 6 12.5s6-5.5 6-12.5l-3.2 3.3L24 10.5l-2.8 5.3z"/>'],
+ ['Bouquets','<path d="M16.5 25 24 41l7.5-16zM16.5 25l3.5-2.2M31.5 25 28 22.8M21 33.5c-2.6-1.8-4.6-.6-3.4 1.2 1 1.3 2.7.2 3.4-1.2zm6 0c2.6-1.8 4.6-.6 3.4 1.2-1 1.3-2.7.2-3.4-1.2zM24 33.5v3"/><circle cx="19.5" cy="17.5" r="3.8"/><circle cx="28.5" cy="17.5" r="3.8"/><circle cx="24" cy="12" r="3.8"/><circle cx="19.5" cy="17.5" r="1"/><circle cx="28.5" cy="17.5" r="1"/><circle cx="24" cy="12" r="1"/>'],
+ ['Accessoires','<path d="M19 10h10M20 10c0 4-5 7-5 15 0 8 4 14 9 14s9-6 9-14c0-8-5-11-5-15"/>'],
+ ['Fleurs séchées','<path d="M22 40V16M26 40V14M22 20c-3-1-4-4-4-6 3 1 4 3 4 6zm0 6c-3-1-4-4-4-6 3 1 4 3 4 6zm4-8c3-1 4-4 4-6-3 1-4 3-4 6zm0 6c3-1 4-4 4-6-3 1-4 3-4 6zm0 6c3-1 4-4 4-6-3 1-4 3-4 6z"/>'],
+ ['Plantes','<path d="M15 28h18l-3 12H18zM24 28V18M24 22c-4-1-7-4-7-8 4 0 7 3 7 8zm0 0c4-1 7-4 7-8-4 0-7 3-7 8z"/>']];
+$('#cats').innerHTML=CATS.map((c,i)=>`<button data-cat="${i}"><span class="t"><svg viewBox="9 7 30 35">${c[1]}</svg></span>${c[0].replace(' ','<br>')}</button>`).join('');
+function fcard(f){const nv=f.v.filter(v=>v.ok).length;return `<div class="card"><button class="ph" data-fiche="${f.id}" style="width:100%"><img src="img/${f.img}.webp" alt="${f.name}"></button>${likeBtn(f.id)}<button data-fiche="${f.id}" class="nm" style="text-align:left">${f.name}<small>${eur(f.price)} la tige · ${nv} couleur${nv>1?'s':''}</small></button></div>`}
+function news(){const q=($('#q').value||'').toLowerCase();const list=F.filter(f=>f.on&&(f.name+' '+f.full).toLowerCase().includes(q));
+ $('#news').className='grid';$('#news').innerHTML=(q?list:list.slice(0,6)).map(fcard).join('')||'<p class="sub">Pas cette semaine.</p>'}
+$('#q').addEventListener('input',news);
+$('#likeCompo').addEventListener('click',e=>{e.currentTarget.classList.toggle('on');e.currentTarget.querySelector('svg').style.fill=e.currentTarget.classList.contains('on')?'#fff':'none'});
+const HOTS=[{f:'pavot',x:64,y:17,lx:24,ly:10},{f:'iris',x:31,y:46,lx:50,ly:38}];
+function hots(){$('#hots').innerHTML=HOTS.map(h=>{const f=byId(h.f);return `<div class="hot" style="left:0;top:0;width:100%;height:100%;position:absolute;pointer-events:none">
+ <svg style="left:0;top:0;width:100%;height:100%" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${h.x}" y1="${h.y}" x2="${h.lx}" y2="${h.ly+2.5}" stroke="#fff" stroke-width=".35"/></svg>
+ <span class="dot" style="left:${h.x}%;top:${h.y}%"></span><button class="lab" data-fiche="${f.id}" style="left:${h.lx}%;top:${h.ly}%;pointer-events:auto">${f.name}&nbsp;&nbsp;${eur(f.price)}</button></div>`}).join('')}
+$('#addBdj').addEventListener('click',()=>{bdj++;syncAll();toast('Bouquet du jour ajouté au panier');go('composition',2)});
+
+// ---------- catalogue ----------
+function prodCards(i){let g0='';return PROD.filter(p=>p.cat===i&&!p.off).map(p=>{const gh=p.grp&&p.grp!==g0?`<p class="gh">${g0=p.grp}</p>`:'';return gh+`<div class="card ${p.cut?'cut':''}" data-prod="${p.id}"><span class="ph"><img src="img/${p.pp||p.ph?'tp-'+p.img:p.img}.webp" alt="" loading="lazy"></span><button class="plus" data-px="${p.id}" aria-label="ajouter">+</button><span class="nm">${p.name}<small>${eur(p.price)} · ${p.sub}</small></span></div>`}).join('')}
+let catI=0;
+$('#catbar').innerHTML=CATS.map((c,i)=>`<button data-ci="${i}">${c[0]}</button>`).join('');
+$('#catbar').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b)drawCat(+b.dataset.ci)});
+function openCat(i){drawCat(i);if(cur!=='boutique:4')go('boutique',4)}
+function drawCat(i){catI=i;$$('#catbar button').forEach((b,k)=>b.classList.toggle('on',k===i));$('#catT').textContent=CATS[i][0];
+ const H=['Les fleurs changent chaque semaine selon l’arrivage. Elles sont vendues à la tige.','Prêts à offrir, ou compose le tien à l’atelier.','Les objets mimi sunflower, pour accompagner ton bouquet.','Elles durent des mois, sans eau.','À garder longtemps à la maison.'];
+ $('#catH').textContent=H[i];let h='';
+ if(i===0)h=['Fleurs','Garnitures','Feuillages'].map(g=>{const l=F.filter(f=>f.on&&f.grp===g);return l.length?`<p class="gh">${g}</p>`+l.map(fcard).join(''):''}).join('');
+ else if(i===1)h=`<p class="gh">Le tien ou celui du jour</p><button class="card wide" data-tab="composition:1"><span class="ph"><img src="img/hero-composer.webp" alt="" onerror="this.src='img/composition.webp'"></span><span class="nm">Composer mon bouquet<small>Choisis tes fleurs et leurs couleurs, jusqu’à 24 tiges</small></span></button><button class="card wide" data-go="boutique:2"><span class="ph"><img src="img/bouquet-du-jour.webp" alt=""></span><span class="nm">Bouquet du jour<small>${BDJ.price} € · ${BDJ.desc}</small></span></button>`+prodCards(1);
+ else h=prodCards(i);
+ $('#catGrid').innerHTML=h;if(cur==='boutique:4')$('.scr.on').scrollTop=0}
+$('#catGrid').addEventListener('click',e=>{const x=e.target.closest('[data-px]');if(x){const p=byP(x.dataset.px);extras[p.id]=(extras[p.id]||0)+1;syncAll();toast(p.name+' ajouté au panier');return}
+ const c=e.target.closest('[data-prod]');if(c)openProd(c.dataset.prod)});
+
+// ---------- fiche ----------
+let fid='pavot',vI=0,fq=1;
+const firstOk=f=>Math.max(0,f.v.findIndex(v=>v.ok));
+let pid=null;
+function openFiche(id){const f=byId(id);if(!f.on){toast(f.name+' : pas cette semaine');return}pid=null;fid=id;fq=1;vI=firstOk(f);drawFiche();go('boutique',3)}
+function openProd(id){pid=id;fq=1;drawFiche();go('boutique',3)}
+const bgCv=document.createElement('canvas');bgCv.width=bgCv.height=1;
+function frameF_old(im){im.style.transform='';try{const w=60,h=107,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;
+ const b=[d[4*w*2+8],d[4*w*2+9],d[4*w*2+10]];let mnx=w,mxx=0,top=h,sx=0,n=0;
+ for(let y=0;y<h*.48;y++)for(let i=0;i<w;i++){const p=(y*w+i)*4;if(Math.abs(d[p]-b[0])+Math.abs(d[p+1]-b[1])+Math.abs(d[p+2]-b[2])>55){n++;sx+=i;if(i<mnx)mnx=i;if(i>mxx)mxx=i;if(y<top)top=y}}
+ if(n<20)return;const R=im.getBoundingClientRect(),sc=Math.max(R.width/im.naturalWidth,R.height/im.naturalHeight),dw=im.naturalWidth*sc,ox=(R.width-dw)*.62;
+ const hx=ox+(mnx+mxx)/2/w*dw,hw=(mxx-mnx+1)/w*dw,ht=top/h*im.naturalHeight*sc;const s=Math.min(1,.58*R.width/hw);
+ const dx=R.width*.57-s*hx,dy=Math.max(70,s*ht)-s*ht;im.style.transformOrigin='0 0';im.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${s.toFixed(3)})`}catch(e){}}
+const HB={"fiche-alstro-creme-rose":[0.1143,0.0553,0.8846,0.4567],"fiche-alstro-saumon":[0.1143,0.0559,0.8846,0.4507],"fiche-alstro-vert-creme":[0.1154,0.0565,0.8857,0.4603],"fiche-anemone-bicolore":[0.1143,0.0553,0.8868,0.4724],"fiche-anemone-blanc":[0.1047,0.0541,0.8974,0.4411],"fiche-anemone-bordeaux":[0.1197,0.0505,0.8793,0.4321],"fiche-anemone-creme":[0.1143,0.0553,0.8857,0.491],"fiche-anemone-fuchsia":[0.1143,0.0553,0.8846,0.4525],"fiche-anemone-mauve":[0.1143,0.0559,0.8846,0.4507],"fiche-anemone-prune":[0.1143,0.0553,0.8846,0.4639],"fiche-anemone-roseclair":[0.1132,0.0553,0.8846,0.4489],"fiche-anemone-violet":[0.1132,0.0541,0.8846,0.4657],"fiche-arum":[0.1282,0.0589,0.8739,0.3768],"fiche-branche-cuivre":[0.2062,0.0763,0.8344,0.1833],"fiche-branche-naturel":[0.2062,0.0769,0.8355,0.1797],"fiche-campanule-blanc":[0.1207,0.0511,0.8793,0.4002],"fiche-campanule-bleu":[0.1346,0.0511,0.8643,0.3942],"fiche-chou-violet":[0.0759,0.0457,0.9241,0.4105],"fiche-chrysan-bicolore":[0.1143,0.0553,0.8846,0.4375],"fiche-chrysan-corail":[0.1143,0.0553,0.8846,0.4297],"fiche-cosmos-blanc":[0.1271,0.0511,0.8739,0.4345],"fiche-cosmos-rose":[0.1154,0.0505,0.8825,0.4255],"fiche-eryngium-acier":[0.0769,0.0661,0.9209,0.4225],"fiche-eryngium-violet":[0.078,0.0709,0.9274,0.4549],"fiche-eucalyptus-dore":[0.1143,0.0565,0.8857,0.4032],"fiche-eucalyptus-vert":[0.1132,0.0565,0.8846,0.4081],"fiche-feuil-aspidistra":[0.2831,0.0511,0.7169,0.5114],"fiche-feuil-dore":[0.0684,0.0505,0.9274,0.3888],"fiche-feuil-eucalong":[0.0823,0.0493,0.906,0.4381],"fiche-feuil-eucalyptus":[0.1143,0.0493,0.8857,0.3966],"fiche-feuil-rosier":[0.0726,0.0499,0.9263,0.3744],"fiche-fougere-blanche":[0.1218,0.0691,0.8846,0.5312],"fiche-genet-bordeaux":[0.1154,0.0571,0.8846,0.4105],"fiche-genet-rouge":[0.1143,0.0559,0.8846,0.4093],"fiche-gentiane-bleu":[0.2083,0.0397,0.7895,0.4513],"fiche-gerbera-bicolore":[0.1154,0.0319,0.8846,0.4123],"fiche-gerbera-fuchsia":[0.1111,0.0361,0.89,0.4267],"fiche-germini-jaune":[0.1357,0.0505,0.8643,0.4129],"fiche-germini-magenta":[0.1143,0.0559,0.8846,0.4363],"fiche-germini-orange":[0.11,0.0511,0.8868,0.4291],"fiche-germini-rose":[0.1186,0.0505,0.8814,0.4231],"fiche-giroflee-blanc":[0.2831,0.0463,0.7254,0.5294],"fiche-giroflee-lilas":[0.297,0.0457,0.7041,0.5036],"fiche-giroflee-mauve":[0.2874,0.0559,0.7137,0.5078],"fiche-gypso-fuchsia":[0.0684,0.0487,0.9316,0.399],"fiche-gypso-magenta":[0.1154,0.0565,0.8846,0.4056],"fiche-gypso-rose":[0.0652,0.0481,0.9327,0.4195],"fiche-gypso":[0.11,0.0517,0.89,0.4105],"fiche-iris-blanc":[0.109,0.0523,0.8921,0.4754],"fiche-iris":[0.1239,0.0697,0.8782,0.4832],"fiche-jacinthe-blanc":[0.2532,0.0421,0.7457,0.4766],"fiche-jacinthe-bleu":[0.2639,0.0463,0.7361,0.4802],"fiche-jacinthe-rose":[0.2532,0.0427,0.7468,0.4994],"fiche-lagurus-rouge":[0.2201,0.0733,0.7853,0.393],"fiche-limonium-creme":[0.0662,0.0481,0.9327,0.4261],"fiche-limonium-lilas":[0.0662,0.0589,0.9327,0.4399],"fiche-limonium-mauve":[0.0673,0.0583,0.9327,0.4339],"fiche-limonium-rosepale":[0.0673,0.0475,0.9327,0.4183],"fiche-lisianthus-blanc":[0.1047,0.0517,0.8942,0.4243],"fiche-lisianthus-borde":[0.0737,0.0649,0.9295,0.4393],"fiche-lisianthus-mauve":[0.1154,0.0559,0.8857,0.4477],"fiche-lisianthus-poudre":[0.1154,0.0571,0.8846,0.4495],"fiche-lisianthus-rose-ancien":[0.1143,0.0559,0.8846,0.4525],"fiche-lisianthus-rose":[0.0737,0.0661,0.9274,0.4459],"fiche-lisianthus-strie":[0.0759,0.0655,0.9274,0.4585],"fiche-lisianthus-violet":[0.0823,0.0469,0.9177,0.4171],"fiche-lys-blanc":[0.1165,0.0553,0.8857,0.5048],"fiche-lys-rose":[0.1143,0.0547,0.8846,0.5126],"fiche-mimosa":[0.1143,0.0571,0.8857,0.4177],"fiche-minirose-bicolore":[0.0844,0.0589,0.9145,0.4447],"fiche-minirose-rosepale":[0.094,0.0421,0.9081,0.4333],"fiche-oeillet-anis":[0.1197,0.0469,0.8814,0.3888],"fiche-oeillet-borde-rouge":[0.1197,0.0559,0.8793,0.4081],"fiche-oeillet-borde":[0.1314,0.0451,0.8686,0.4002],"fiche-oeillet-bordeaux":[0.1303,0.0469,0.8697,0.4014],"fiche-oeillet-fuchsia":[0.1207,0.0433,0.8771,0.4123],"fiche-oeillet-mauve":[0.1239,0.0457,0.8761,0.3942],"fiche-oeillet-prune":[0.1165,0.0553,0.8857,0.4062],"fiche-oeillet-rouge":[0.1132,0.0559,0.8835,0.4129],"fiche-paon-brun":[0.1357,0.0613,0.8558,0.5],"fiche-paon-turquoise":[0.1421,0.0637,0.8387,0.5012],"fiche-paon-vert":[0.1271,0.0619,0.8654,0.503],"fiche-pavot-blanc":[0.1165,0.0559,0.8846,0.4633],"fiche-pavot-rouille":[0.1143,0.0559,0.8868,0.4609],"fiche-pavot-saumon":[0.1154,0.0553,0.8857,0.4585],"fiche-pavot":[0.1165,0.0553,0.8846,0.4537],"fiche-renoncule-blanc":[0.1154,0.0559,0.8857,0.4525],"fiche-renoncule-corail":[0.1154,0.0559,0.8846,0.4495],"fiche-renoncule-fuchsia":[0.125,0.0409,0.875,0.4309],"fiche-renoncule-jaune":[0.1261,0.0469,0.8739,0.4207],"fiche-renoncule-orange":[0.1229,0.0475,0.8771,0.4165],"fiche-renoncule-peche":[0.1143,0.0553,0.8846,0.4694],"fiche-renoncule-rose":[0.1165,0.0559,0.8857,0.4591],"fiche-renoncule-rouge":[0.1143,0.0559,0.8868,0.4712],"fiche-renoncule-saumon":[0.1154,0.0565,0.8857,0.4681],"fiche-rose-blanc":[0.1175,0.0565,0.8857,0.4345],"fiche-rose-corail":[0.1175,0.0451,0.8835,0.4056],"fiche-rose-creme-borde":[0.0951,0.0445,0.9049,0.4038],"fiche-rose-orange":[0.0962,0.0481,0.9028,0.4111],"fiche-rose-poudre":[0.1154,0.0565,0.8857,0.4225],"fiche-rose-rouge":[0.1154,0.0565,0.8857,0.4285],"fiche-santini-bordeaux":[0.0855,0.0463,0.9145,0.4591],"fiche-solidago-vert":[0.1154,0.0565,0.8857,0.4327],"fiche-solidago":[0.0609,0.0427,0.938,0.4273],"fiche-statice-blanc":[0.1154,0.0571,0.8835,0.4069],"fiche-statice-jaune":[0.1132,0.0565,0.8846,0.4135],"fiche-statice-rose":[0.1143,0.0565,0.8846,0.4032],"fiche-statice-violet":[0.1154,0.0559,0.8846,0.4032],"fiche-tulipe-blanc":[0.2895,0.0216,0.8697,0.3353],"fiche-tulipe-jaune":[0.1677,0.0553,0.8333,0.402],"fiche-tulipe-rose":[0.2949,0.018,0.8697,0.3371],"fiche-tulipe-rouge":[0.1624,0.0559,0.8365,0.3954],"fiche-wax-fuchsia":[0.0823,0.0463,0.9177,0.399],"fiche-wax-rose":[0.0716,0.0439,0.9274,0.3804],"fiche-wax-rosefonce":[0.0556,0.0415,0.9455,0.4069]};
+function frameF(im,n){n=n||0;const fz=$('#fiche');if((!fz.clientWidth||!fz.clientHeight)&&n<60){requestAnimationFrame(()=>frameF(im,n+1));return}const k=(im.getAttribute('src')||'').split('/').pop().replace(/\.(png|webp)$/,''),b=HB[k];const fi=$('#fiche'),W=Math.min(fi.clientWidth,($('#app')||fi).clientWidth||fi.clientWidth,innerWidth),H=fi.clientHeight;
+ if(!b){im.style.cssText='';return}const hw=b[2]-b[0],hh=(b[3]-b[1])*1664/936,cx=(b[0]+b[2])/2;
+ const top=Math.max(90,(parseFloat(getComputedStyle(fi).getPropertyValue('--st'))||0)+90),room=H-top-360;
+ let dw=Math.min(.64*W/hw,room/hh);dw=Math.max(dw,W*1.04);const dh=dw*1664/936;
+ const l=Math.min(0,Math.max(W-dw,W/2-cx*dw)),t=top-b[1]*dh;im.style.cssText=`left:${l.toFixed(1)}px;top:${t.toFixed(1)}px;width:${dw.toFixed(1)}px;height:${dh.toFixed(1)}px;transform:none;opacity:1`}
+function setImg(src,mode){const im=$('#ficheImg');im.classList.toggle('sq',mode==='sq');im.classList.toggle('pp',mode==='pp');im.classList.toggle('ph',mode==='ph');im.classList.toggle('fr',mode==='f');if(mode!=='f')im.style.cssText='';const bl=$('#ficheBlur');$('#fiche').classList.toggle('isph',mode==='ph');bl.style.display='none';if(im.getAttribute('src')===src&&im.complete&&im.naturalWidth){if(mode==='f')frameF(im);im.style.opacity=1;return}im.style.opacity=0;
+ im.onload=()=>{if(mode!=='sq'){try{const c=bgCv.getContext('2d');c.drawImage(im,2,2,1,1,0,0,1,1);const d=c.getImageData(0,0,1,1).data;$('#fiche').style.background=`rgb(${d[0]},${d[1]},${d[2]})`}catch(e){}}else $('#fiche').style.background='#eae6e3';
+  if(mode==='f')frameF(im);else im.style.transform='';im.style.opacity=1};im.src=src}
+function drawFiche(){if(pid){const p=byP(pid);setImg('img/'+(p.pp?'pp-'+p.img:p.ph?'fs-'+p.img:p.img)+'.webp',p.ph?'ph':p.pp?'pp':'sq');
+ $('#fpr2').textContent=eur(p.price);$('#fUnit').textContent='';$('#ficheName').textContent=p.name;$('#ficheVar').textContent=p.sub;$('#fQ2').textContent=fq;
+ $('#fLike').style.visibility='hidden';$('#sw').innerHTML='';$('#bCare').style.display=p.care?'':'none';return}
+ $('#fLike').style.visibility='';$('#bCare').style.display='';$('#fUnit').textContent='la tige';
+ const f=byId(fid),v=f.v[vI];setImg('img/'+v.img+'.webp','f');$('#fpr2').textContent=f.price.toFixed(2).replace('.',',')+' €';
+ $('#fichePrice').textContent=f.price.toFixed(2).replace('.',',')+' €';$('#ficheName').textContent=f.full;
+ $('#ficheVar').textContent=v.n+' · tige de '+f.len;$('#fQ2').textContent=fq;$('#fLike').classList.toggle('on',likes.has(fid));$('#fLike').dataset.like=fid;
+ $('#sw').innerHTML=f.v.map((x,i)=>`<button style="background:${x.c}" data-v="${i}" class="${i===vI?'on':''} ${x.ok?'':'na'}" aria-label="${x.n}${x.ok?'':' (plus disponible)'}"></button>`).join('')}
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const f=byId(fid),v=f.v[+b.dataset.v];
+ if(!v.ok){toast(v.n+' : plus disponible cette semaine');return}vI=+b.dataset.v;drawFiche()});
+$('#fP2').onclick=()=>{fq=Math.min(24,fq+1);$('#fQ2').textContent=fq};$('#fM2').onclick=()=>{fq=Math.max(1,fq-1);$('#fQ2').textContent=fq};
+const used=id=>[...Object.entries(cart),...Object.entries(loose)].filter(([k])=>k.split('|')[0]===id).reduce((a,[,n])=>a+n,0);
+$('#ficheAdd').onclick=()=>{if(pid){const p=byP(pid);extras[pid]=(extras[pid]||0)+fq;syncAll();toast((fq>1?fq+' × ':'')+p.name+' au panier');return}const f=byId(fid),v=f.v[vI];const k=fid+'|'+vI;
+ const n=Math.min(fq,f.stock-used(fid));if(n<=0){toast('Plus assez de tiges en stock');return}
+ loose[k]=(loose[k]||0)+n;syncAll();toast(n+' '+f.name.toLowerCase()+(n>1&&!f.name.endsWith('s')?'s':'')+' '+v.n.toLowerCase()+' au panier')};
+$('#bDesc').onclick=()=>{if(pid){const p=byP(pid);openSheet('Description',p.name,`<p>${p.desc||p.sub}</p><p style="font-size:13px;color:var(--ink2)">${eur(p.price)} · ${p.sub}</p>`);return}const f=byId(fid);openSheet('Description',f.full,`<p>${f.desc}</p><div class="facts">${f.facts.map(x=>`<span>${x[0]}<b>${x[1]}</b></span>`).join('')}</div><p style="font-size:13px;color:var(--ink2)">Couleurs cette semaine : ${f.v.map(v=>v.ok?v.n:'<s>'+v.n+'</s>').join(', ')} · tige de ${f.len}</p>`)};
+$('#bCare').onclick=()=>{if(pid){const p=byP(pid);if(p.care)openSheet('Entretien','Bien entretenir : '+p.name.toLowerCase(),`<ol>${p.care.map(c=>`<li><span>${c}</span></li>`).join('')}</ol>`);return}const f=byId(fid);openSheet('Entretien','Bien entretenir : '+f.full.toLowerCase(),`<ol>${f.care.map(c=>`<li><span>${c}</span></li>`).join('')}</ol>`)};
+
+// ---------- cart ----------
+const kf=k=>byId(k.split('|')[0]), kv=k=>kf(k).v[+k.split('|')[1]];
+const stems=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const bqTotal=()=>Object.entries(cart).reduce((a,[k,v])=>a+v*kf(k).price,0);
+const looseTotal=()=>Object.entries(loose).reduce((a,[k,v])=>a+v*kf(k).price,0);
+const extTotal=()=>Object.entries(extras).reduce((a,[k,v])=>a+v*byP(k).price,0);
+const subtotal=()=>bqTotal()+bdj*BDJ.price+looseTotal()+extTotal();
+const nItems=()=>bdj+(stems()?1:0)+Object.values(loose).reduce((a,b)=>a+b,0)+Object.values(extras).reduce((a,b)=>a+b,0);
+const pl=(n,w)=>n+' '+w+(n>1&&!w.endsWith('s')?'s':'');
+function add(id,vi,d){const k=id+'|'+vi;const curN=cart[k]||0;let n=curN+d;const f=byId(id);
+ if(d>0&&!f.v[vi].ok){toast(f.v[vi].n+' : plus disponible');return}
+ if(d>0&&stems()+d>MAX){toast('24 tiges maximum');n=curN+Math.max(0,MAX-stems())}
+ if(d>0&&used(id)+d>f.stock){toast('Plus assez de '+f.name.toLowerCase()+' en stock');n=curN+Math.max(0,f.stock-used(id))}
+ n=Math.max(0,n);if(n)cart[k]=n;else delete cart[k];syncAll()}
+function syncSel(){const f=byId(sel);if(!f.v[selV]||!f.v[selV].ok)selV=firstOk(f);const v=f.v[selV];
+ $('#selName').textContent=f.name;$('#selPrice').textContent=eur(f.price)+' la tige · '+v.n;$('#selQty').textContent=cart[sel+'|'+selV]||0;
+ $('#selSw').innerHTML=f.v.map((x,i)=>`<button style="background:${x.c}" data-sv="${i}" class="${i===selV?'on':''} ${x.ok?'':'na'}" aria-label="${x.n}"></button>`).join('');wheel()}
+$('#selSw').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(!b)return;const f=byId(sel),v=f.v[+b.dataset.sv];if(!v.ok){toast(v.n+' : plus disponible cette semaine');return}selV=+b.dataset.sv;syncSel()});
+function bqDesc(){const m={};Object.entries(cart).forEach(([k,v])=>{const f=kf(k);m[f.id]=(m[f.id]||0)+v});return Object.entries(m).map(([id,v])=>pl(v,byId(id).name.toLowerCase())).join(' · ')}
+function lineSummary(){const L=[];if(bdj)L.push(['Bouquet du jour'+(bdj>1?' × '+bdj:''),bdj*BDJ.price]);
+ if(stems())L.push(['Mon bouquet composé · '+pl(stems(),'tige'),bqTotal()]);
+ Object.entries(loose).forEach(([k,v])=>{const f=kf(k);L.push([v+' × '+f.name+' '+kv(k).n.toLowerCase(),v*f.price])});
+ Object.entries(extras).forEach(([k,v])=>{const p=byP(k);L.push([(v>1?v+' × ':'')+p.name,v*p.price])});return L}
+function syncAll(){const n=stems(),t=subtotal();const ib=$('#inBq');if(ib)ib.innerHTML=n?'<p>Dans ton bouquet · touche × pour retirer une tige</p>'+Object.entries(cart).map(([k,v])=>`<button data-rm="${k}" aria-label="retirer"><i style="background:${kv(k).c}"></i>${v} × ${kf(k).name} ${kv(k).n.toLowerCase()}<b>×</b></button>`).join(''):'';$$('.bc').forEach(x=>x.textContent=nItems()||'');$('#stemCount').textContent=n+' / '+MAX+' tiges';
+ $('#ctaCart').textContent=n?'Ajouter au panier · '+eur(bqTotal()):'Ajoute des fleurs à ton bouquet';
+ $('#cartSub').textContent=nItems()?pl(nItems(),'article'):'';$('#subTot').textContent=eur(t);
+ let h='';
+ if(bdj||n){h+='<p class="sec">Bouquets</p><div class="list glass">';
+  if(bdj)h+=`<div class="li"><img src="img/bouquet-du-jour.webp" alt="" style="object-position:75% 50%"><div class="n">Bouquet du jour<small>${BDJ.desc}</small><b>${eur(BDJ.price*bdj)}</b></div><div class="stepper"><button data-b="-1">−</button><span>${bdj}</span><button data-b="1">+</button></div></div>`;
+  if(n)h+=`<div class="li"><span class="bqth">${bqMarkup(0,true)}</span><div class="n">Mon bouquet composé<small>${bqDesc()}</small><b>${eur(bqTotal())}</b></div><div class="acts"><button class="mod" data-tab="composition:1">Modifier</button><button class="x" id="rmBq">Retirer</button></div></div>`;
+  h+='</div>'}
+ const lk=Object.entries(loose);if(lk.length){h+='<p class="sec">Fleurs à l’unité</p><div class="list glass">'+lk.map(([k,v])=>{const f=kf(k);return `<div class="li"><img src="img/${f.img}.webp" alt=""><div class="n">${f.name}<small>${kv(k).n} · ${eur(f.price)} × ${v}</small><b>${eur(f.price*v)}</b></div><div class="stepper"><button data-l="${k}" data-d="-1">−</button><span>${v}</span><button data-l="${k}" data-d="1">+</button></div></div>`}).join('')+'</div>'}
+ const ek=Object.entries(extras);if(ek.length){h+='<p class="sec">Accessoires & plantes</p><div class="list glass">'+ek.map(([k,v])=>{const p=byP(k);return `<div class="li"><img src="img/${p.img}.webp" alt="" style="${p.cut?'object-fit:contain;background:transparent':''}"><div class="n">${p.name}<small>${eur(p.price)} × ${v}</small><b>${eur(p.price*v)}</b></div><div class="stepper"><button data-x="${k}" data-d="-1">−</button><span>${v}</span><button data-x="${k}" data-d="1">+</button></div></div>`}).join('')+'</div>'}
+ $('#cartList').innerHTML=h||'<div class="empty">Ton panier est vide.<br>Compose ton bouquet, choisis le bouquet du jour ou prends quelques tiges.<br><button data-tab="composition:1">Composer mon bouquet</button></div>';
+ syncSel();drawBq();recap()}
+$('#cartList').addEventListener('click',e=>{let b;
+ if(b=e.target.closest('[data-b]')){bdj=Math.max(0,bdj+ +b.dataset.b);syncAll();return}
+ if(b=e.target.closest('#rmBq')){cart={};syncAll();toast('Bouquet composé retiré');return}
+ if(b=e.target.closest('[data-l]')){const k=b.dataset.l;const f=kf(k);if(+b.dataset.d>0&&used(f.id)>=f.stock){toast('Plus assez de stock');return}loose[k]=(loose[k]||0)+ +b.dataset.d;if(loose[k]<=0)delete loose[k];syncAll();return}
+ if(b=e.target.closest('[data-x]')){const k=b.dataset.x;extras[k]=(extras[k]||0)+ +b.dataset.d;if(extras[k]<=0)delete extras[k];syncAll()}});
+$$('.selStep').forEach(b=>b.onclick=()=>add(sel,selV,+b.dataset.d));
+$('#clearAll').onclick=()=>{cart={};syncAll()};
+$('#inBq').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const k=b.dataset.rm;if(--cart[k]<=0)delete cart[k];syncAll()});
+$('#bqDone').onclick=()=>{if(!stems()){toast('Touche une fleur de la roue pour commencer');return}go('composition',2)};
+$('#toReception').onclick=()=>{if(!nItems()){toast('Ton panier est vide');return}modes();go('reception',2)};
+
+// ---------- atelier: roue + bouquet ----------
+function wheel(){const w=$('#wheel'),list=F.filter(f=>f.on);if(!list.some(f=>f.id===sel)){sel=list[0].id;selV=firstOk(list[0])}const ci=list.findIndex(f=>f.id===sel);
+ if(w.children.length!==list.length||[...w.children].some((b,i)=>b.dataset.w!==list[i].id))w.innerHTML=list.map(f=>`<button class="wb" data-w="${f.id}"><img src="img/${f.img}.webp" alt="${f.name}"><i>+</i></button>`).join('');
+ [...w.children].forEach((b,i)=>{const k=i-ci,ak=Math.abs(k),a=Math.min(ak,2);const size=[78,58,44][a];
+  const right=[0,18,40][a];const x=120-6-size-right;const y=165+Math.sign(k)*[0,82,138][a]-size/2;
+  Object.assign(b.style,{left:x+'px',top:y+'px',width:size+'px',height:size+'px',opacity:ak>2?0:ak===2?.75:1,visibility:ak>3?'hidden':'visible',pointerEvents:ak>2?'none':'auto',zIndex:10-ak})})}
+let wMoved=0;$('#wheel').addEventListener('click',e=>{const b=e.target.closest('.wb');if(!b||wMoved){wMoved=0;return}if(sel===b.dataset.w)add(sel,selV,1);else{sel=b.dataset.w;selV=firstOk(byId(sel));syncSel()}});
+(()=>{let y0=null;const w=$('#wheel');const step=dir=>{const list=F.filter(f=>f.on);let i=list.findIndex(f=>f.id===sel);i=Math.max(0,Math.min(list.length-1,i+dir));sel=list[i].id;selV=firstOk(list[i]);syncSel()};
+ w.addEventListener('pointerdown',e=>{y0=e.clientY;wMoved=0});
+ addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(Math.abs(d)>8)wMoved=1;if(Math.abs(d)>38){step(d<0?1:-1);y0=e.clientY}});
+ addEventListener('pointerup',()=>{y0=null});
+ w.addEventListener('wheel',e=>{e.preventDefault();step(e.deltaY>0?1:-1)},{passive:false});})();
+let rot=0;
+function flowerSVG(type,c,s){
+ if(type==='pavot'){let p='';for(let i=0;i<5;i++){p+=`<path transform="rotate(${i*72})" d="M0 0C-9-4-15-15-9-22C-4-27 4-27 9-22C15-15 9-4 0 0Z" fill="${c}" stroke="rgba(120,70,40,.18)" stroke-width=".8"/>`}
+  return `<g transform="scale(${s})">${p}<circle r="6" fill="#4d4a2a"/><circle r="3.6" fill="#e9b44a"/></g>`}
+ if(type==='reno'){let p='';[[10,13,8],[9,8,6.5],[6,3.5,5]].forEach(([n,d,r],j)=>{for(let i=0;i<n;i++){const a=i/n*6.283+j*.4;p+=`<circle cx="${(Math.cos(a)*d).toFixed(1)}" cy="${(Math.sin(a)*d).toFixed(1)}" r="${r}" fill="${c}" stroke="rgba(110,90,60,.25)" stroke-width=".7"/>`}});return `<g transform="scale(${s})">${p}<circle r="3" fill="rgba(110,90,60,.35)"/></g>`}
+ if(type==='iris'){let p='';for(let i=0;i<3;i++){p+=`<path transform="rotate(${i*120})" d="M0 0C-8 6-8 20 0 24C8 20 8 6 0 0Z" fill="${c}" stroke="rgba(80,70,120,.2)" stroke-width=".7"/><path transform="rotate(${i*120+60})" d="M0 0C-5-6-5-16 0-19C5-16 5-6 0 0Z" fill="${c}" opacity=".75"/>`}return `<g transform="scale(${s})">${p}<circle r="3" fill="#e8c64e"/></g>`}
+ if(type==='daisy'){let p='';for(let i=0;i<16;i++){p+=`<path transform="rotate(${i*22.5})" d="M0-5C-2.5-10-2.5-17 0-19C2.5-17 2.5-10 0-5Z" fill="${c}"/>`}return `<g transform="scale(${s})">${p}<circle r="6" fill="#5a4a22"/></g>`}
+ if(type==='gyp'){let p='';for(let i=0;i<14;i++){const a=i*2.4,d=3+i*1.1;p+=`<circle cx="${(Math.cos(a)*d).toFixed(1)}" cy="${(Math.sin(a)*d).toFixed(1)}" r="2.6" fill="${c}" stroke="rgba(90,90,70,.3)" stroke-width=".5"/>`}return `<g transform="scale(${s})">${p}</g>`}
+ if(type==='bell'){let p='';[[-7,-6],[6,-2],[-2,8]].forEach(([x,y])=>{p+=`<path transform="translate(${x} ${y})" d="M-5-5C-5 2-7 5-8 6L8 6C7 5 5 2 5-5C5-9-5-9-5-5Z" fill="${c}" stroke="rgba(70,70,110,.25)" stroke-width=".7"/>`});return `<g transform="scale(${s})">${p}</g>`}
+ if(type==='tulip')return `<g transform="scale(${s})"><path d="M-10-12C-11 0-7 12 0 12S11 0 10-12L5-6 0-15-5-6Z" fill="${c}" stroke="rgba(110,60,70,.25)" stroke-width=".8"/></g>`;
+ return `<g transform="scale(${s})"><path d="M0 16C-12 8-12-12 0-20C10-12 12 4 0 16Z" fill="${c}" stroke="rgba(120,120,90,.25)" stroke-width=".8"/><path d="M0 12L0-6" stroke="#e5c95a" stroke-width="3" stroke-linecap="round"/></g>`}
+function flowerSVG2(type,c,s){const g=x=>`<g transform="scale(${s})">${x}</g>`,st='stroke="rgba(60,50,40,.22)" stroke-width=".7"';let p='';
+ const R=(n,f)=>{let o='';for(let i=0;i<n;i++)o+=f(i);return o};
+ switch(type){
+ case 'alstro':return g(R(6,i=>`<path transform="rotate(${i*60})" d="M0-2C-6-6-7-15 0-20C7-15 6-6 0-2Z" fill="${c}" ${st}/><path transform="rotate(${i*60})" d="M-1.5-9l.5-2.5M1.5-10l-.4-2.4M0-13v-2" stroke="#5a2a3a" stroke-width="1" stroke-linecap="round"/>`)+`<circle r="3" fill="#e9d48a"/>`);
+ case 'lys':return g(R(6,i=>`<path transform="rotate(${i*60+(i%2?0:10)})" d="M0 0C-5-8-4-18 0-25C4-18 5-8 0 0Z" fill="${c}" ${st}/><path transform="rotate(${i*60})" d="M0-3V-17" stroke="rgba(120,60,70,.35)" stroke-width=".8"/>`)+R(6,i=>`<g transform="rotate(${i*60+30})"><path d="M0 0V-13" stroke="#8a9a5a" stroke-width=".8"/><ellipse cy="-14" rx="1.2" ry="2.4" fill="#b5652e"/></g>`));
+ case 'chrysan':return g(R(28,i=>`<ellipse transform="rotate(${i*12.86}) translate(0 -14)" rx="2.6" ry="8" fill="${c}" ${st}/>`)+R(18,i=>`<ellipse transform="rotate(${i*20+6}) translate(0 -8)" rx="2.4" ry="6" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width=".6"/>`)+`<circle r="4.5" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width=".7"/>`);
+ case 'lagurus':return g(`<path d="M0 22V8" stroke="#8a9a5a" stroke-width="1.4"/><ellipse cy="-4" rx="8" ry="15" fill="${c}" ${st}/>`+R(30,i=>`<circle cx="${(Math.cos(i*2.4)*(i%6+1)).toFixed(1)}" cy="${(-4+Math.sin(i*1.7)*13).toFixed(1)}" r="1" fill="rgba(255,255,255,.45)"/>`));
+ case 'fougere':return g(`<path d="M0 24C2 8 0-8-4-24" fill="none" stroke="${c}" stroke-width="1.6" ${st}/>`+R(9,i=>{const y=18-i*4.6,l=12-i*1.1;return `<path d="M${(-i*.4).toFixed(1)} ${y}C${-l*.6} ${y-3} ${-l} ${y-4} ${-l} ${y-6}C${-l*.5} ${y-5} -1 ${y-3} ${(-i*.4).toFixed(1)} ${y}ZM${(-i*.4).toFixed(1)} ${y}C${l*.6} ${y-3} ${l} ${y-4} ${l} ${y-6}C${l*.5} ${y-5} 1 ${y-3} ${(-i*.4).toFixed(1)} ${y}Z" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width=".5"/>`}));
+ case 'genet':return g([[-14,-22],[-3,-26],[10,-22],[16,-12]].map(([x,y])=>`<path d="M0 22Q${x/2} 0 ${x} ${y}" fill="none" stroke="#7d6a4a" stroke-width="1"/>`+R(7,i=>{const t=.35+i*.1,cx=(x*t*t+x/2*2*t*(1-t)*0).toFixed(1),cy=(22*(1-t)*(1-t)+y*t*t).toFixed(1);return `<circle cx="${(x*t).toFixed(1)}" cy="${cy}" r="2.1" fill="${c}"/>`})).join(''));
+ case 'branche':return g(`<path d="M0 24C-8 14 10 8 0 0S-12-12 2-16S10-24 4-28M0 0C6-4 12-2 14-8M2-16C-4-20-10-18-12-22" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`);
+ case 'paon':return g(`<path d="M0 26V-4" stroke="#b9a77a" stroke-width="1"/>`+R(14,i=>`<path d="M0 ${20-i*2.6}l${-9+i*.2} -6M0 ${20-i*2.6}l${9-i*.2} -6" stroke="#9a8a4a" stroke-width=".6"/>`)+`<path d="M0-30C-11-22-11-6 0 0C11-6 11-22 0-30Z" fill="#8a7a3a"/><path d="M0-25C-8-19-8-8 0-4C8-8 8-19 0-25Z" fill="${c}"/><path d="M0-21C-5-17-5-10 0-8C5-10 5-17 0-21Z" fill="#1f6f8b"/><ellipse cy="-14" rx="2.6" ry="3.6" fill="#13234a"/>`);
+ case 'cosmos':return g(R(8,i=>`<path transform="rotate(${i*45})" d="M0-4C-7-8-8-18-5-21L-2-18 0-21 2-18 5-21C8-18 7-8 0-4Z" fill="${c}" ${st}/>`)+`<circle r="5" fill="#e9b43a"/><circle r="2.4" fill="#c98a1c"/>`);
+ case 'anem':return g(R(6,i=>`<ellipse transform="rotate(${i*60}) translate(0 -11)" rx="8.5" ry="10.5" fill="${c}" ${st}/>`)+`<circle r="7" fill="#2b2a3a"/>`+R(12,i=>`<circle transform="rotate(${i*30}) translate(0 -8.4)" r="1.3" fill="#2b2a3a"/>`)+`<circle r="3" fill="#47465c"/>`);
+ case 'rose':return g(R(5,i=>`<ellipse transform="rotate(${i*72}) translate(0 -9)" rx="10" ry="9" fill="${c}" ${st}/>`)+`<circle r="13" fill="${c}" ${st}/>`+[[10,0],[7,70],[4.6,150],[2.4,230]].map(([r,a])=>`<path transform="rotate(${a})" d="M${-r} 0A${r} ${r} 0 1 1 ${r*.7} ${r*.7}" fill="none" stroke="rgba(70,30,30,.35)" stroke-width="1.4" stroke-linecap="round"/>`).join(''));
+ case 'mini':return g([[-9,-6],[8,-8],[0,8]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="8" fill="${c}" ${st}/><path d="M-5 0A5 5 0 1 1 3.5 3.5M-2 0A2.4 2.4 0 1 1 1.5 1.6" fill="none" stroke="rgba(70,30,30,.35)" stroke-width="1"/></g>`).join(''));
+ case 'carn':{let d='';for(let i=0;i<36;i++){const a=i/36*6.283,r=i%2?15:19;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}let d2='';for(let i=0;i<28;i++){const a=i/28*6.283+.1,r=i%2?8:12;d2+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}
+  return g(`<path d="${d}Z" fill="${c}" ${st}/><path d="${d2}Z" fill="${c}" stroke="rgba(60,40,40,.3)" stroke-width=".8"/>`)}
+ case 'pompon':return g([[-8,-5,9],[8,-6,9],[0,8,9]].map(([x,y,r])=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${c}"/>`+R(16,i=>`<circle cx="${(Math.cos(i*2.4)*(1+i*.45)).toFixed(1)}" cy="${(Math.sin(i*2.4)*(1+i*.45)).toFixed(1)}" r="1.5" fill="rgba(0,0,0,.25)"/>`)+`</g>`).join(''));
+ case 'cabbage':return g(R(8,i=>`<ellipse transform="rotate(${i*45}) translate(0 -12)" rx="9" ry="11" fill="#8aa88a" stroke="#6f8f72" stroke-width=".8"/>`)+R(6,i=>`<ellipse transform="rotate(${i*60+20}) translate(0 -7)" rx="7" ry="8" fill="${c}" stroke="rgba(60,30,70,.3)" stroke-width=".8"/>`)+`<circle r="5" fill="${c}" stroke="rgba(60,30,70,.4)"/>`);
+ case 'lisi':return g(`<path d="M-15-4C-16 8-8 14 0 14S16 8 15-4C12-12 6-15 0-12C-6-15-12-12-15-4Z" fill="${c}" ${st}/><path d="M-10-6C-6-11 6-11 10-6C6-3-6-3-10-6Z" fill="rgba(255,255,255,.35)"/><path d="M0 2V-6M-2-6h4" stroke="#d8c35a" stroke-width="1.4"/>`);
+ case 'statice':return g(R(5,i=>`<path d="M0 14L${-14+i*7} -6" stroke="#7d8f5a" stroke-width="1.2"/>`)+R(22,i=>`<rect x="${(-17+(i%5)*7+((i/5|0)%2)*3).toFixed(1)}" y="${(-14+(i/5|0)*5.5).toFixed(1)}" width="4.2" height="4.2" rx="1" transform="rotate(${i*17} ${-15+(i%5)*7} ${-12+(i/5|0)*5.5})" fill="${c}" stroke="rgba(60,60,70,.25)" stroke-width=".5"/>`));
+ case 'gent':return g([[-9,-3,-20],[9,-3,20],[0,-9,0]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})">`+R(5,i=>`<path transform="rotate(${i*72})" d="M0 0L-3.5-9 0-13 3.5-9Z" fill="${c}" ${st}/>`)+`<circle r="2" fill="#f3f0e6"/></g>`).join(''));
+ case 'hyac':return g(R(14,i=>{const y=-18+i*2.6,x=(i%2?5:-5)*(1-i/22);return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`+R(4,k=>`<ellipse transform="rotate(${k*90+45})" cy="-2.6" rx="1.8" ry="3" fill="${c}" ${st}/>`)+`</g>`}));
+ case 'stock':return g(R(7,i=>{const y=-18+i*5.4,x=(i%2?4:-4);return `<g transform="translate(${x} ${y})">`+R(6,k=>`<circle transform="rotate(${k*60}) translate(0 -3)" r="3" fill="${c}" ${st}/>`)+`</g>`}));
+ case 'wax':return g(R(7,i=>{const a=i*.9,d=4+i*1.8,x=Math.cos(a)*d,y=Math.sin(a)*d*.8;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`+R(5,k=>`<ellipse transform="rotate(${k*72}) translate(0 -2.6)" rx="1.8" ry="2.6" fill="${c}"/>`)+`<circle r="1.3" fill="#7a1e3c"/></g>`}));
+ case 'plume':return g(`<path d="M-2 16C-4 2 2-10 10-18" stroke="#8a9a3a" stroke-width="1.5" fill="none"/>`+R(26,i=>{const t=i/26,x=-3+t*13+Math.sin(i*1.7)*4,y=14-t*32+Math.cos(i*1.3)*2;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${c}"/>`}));
+ case 'thistle':return g(R(10,i=>`<path transform="rotate(${i*36})" d="M0 0L-3-8 0-20 3-8Z" fill="${c}" opacity=".85" ${st}/>`)+`<ellipse cy="-2" rx="6.5" ry="8.5" fill="${c}" stroke="rgba(40,40,70,.35)"/>`+R(9,i=>`<circle cx="${((i%3)-1)*3.2}" cy="${-6+(i/3|0)*3.6}" r="1" fill="rgba(30,30,60,.35)"/>`));
+ case 'mimosa':return g(R(18,i=>`<circle cx="${(Math.cos(i*2.4)*(3+i*.9)).toFixed(1)}" cy="${(Math.sin(i*2.4)*(3+i*.9)).toFixed(1)}" r="3.4" fill="${c}" stroke="rgba(150,120,20,.35)" stroke-width=".6"/>`));
+ case 'euca':return g(`<path d="M0 18V-18" stroke="#8a7f78" stroke-width="1.2"/>`+R(6,i=>`<circle cx="${i%2?6:-6}" cy="${-15+i*6}" r="${6-i*.4}" fill="${c}" stroke="rgba(60,80,70,.3)" stroke-width=".7"/>`));
+ case 'eulong':return g(`<path d="M0 18C2 4-1-8 2-18" stroke="#9a7a6a" stroke-width="1.2" fill="none"/>`+R(6,i=>`<path transform="translate(1 ${-14+i*5.5}) rotate(${i%2?50:-50})" d="M0 0C3-4 3-12 0-16C-3-12-3-4 0 0Z" fill="${c}"/>`));
+ case 'aspi':return g(`<path d="M0 18C-14 4-12-14 0-22C12-14 14 4 0 18Z" fill="${c}" stroke="rgba(20,50,20,.35)"/><path d="M0 16V-19" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`);
+ case 'rleaf':return g(`<path d="M0 18V-12" stroke="#4d6b3c" stroke-width="1.2"/>`+[[0,-14,0],[-7,-4,-45],[7,-4,45],[-7,7,-45],[7,7,45]].map(([x,y,a])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 5C-5 2-5-5 0-8C5-5 5 2 0 5Z" fill="${c}" stroke="rgba(20,40,20,.35)" stroke-width=".6"/>`).join(''));
+ case 'gold':return g(`<path d="M0 18C1 4-2-8 1-18" stroke="#b8933a" stroke-width="1.2" fill="none"/>`+R(7,i=>`<path transform="translate(0 ${-15+i*4.6}) rotate(${i%2?55:-55})" d="M0 0C2.5-3 2.5-9 0-12C-2.5-9-2.5-3 0 0Z" fill="${c}" stroke="#a8842e" stroke-width=".5"/>`));
+ case 'arum':return g(`<path d="M0 16C-12 8-12-12 0-20C10-12 12 4 0 16Z" fill="${c}" ${st}/><path d="M0 12L0-6" stroke="#e5c95a" stroke-width="3" stroke-linecap="round"/>`);
+ }
+ return flowerSVG(type,c,s)}
+const T10={pavot:'pavot',cosmos:'cosmos',anemone:'anem',renoncule:'reno',rose:'rose',minirose:'mini',germini:'daisy',oeillet:'carn',santini:'pompon',chou:'cabbage',lisianthus:'lisi',tulipe:'tulip',iris:'iris',arum:'arum',gypso:'gyp',statice:'statice',campanule:'bell',gentiane:'gent',jacinthe:'hyac',giroflee:'stock',wax:'wax',solidago:'plume',eryngium:'thistle',mimosa:'mimosa',eucalyptus:'euca',eucalong:'eulong',aspidistra:'aspi',feuilrosier:'rleaf',dore:'gold',alstro:'alstro',lys:'lys',chrysan:'chrysan',lagurus:'lagurus',fougere:'fougere',genet:'genet',branche:'branche',paon:'paon'};
+
+function headImg(h){const v=h.im||'',k=v.replace('fiche-',''),b=HB[v];const ar=b?((b[2]-b[0])*936)/((b[3]-b[1])*1664):1;const w=56*h.s*(h.f.grp==='Feuillages'?1.15:h.f.grp==='Garnitures'?1.05:1),hh=w/ar;
+ return `<image href="img/hd-${k}.webp" x="${(-w/2).toFixed(1)}" y="${(-hh/2).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}"/>`}
+function bqMarkup(r,mini){const items=[];let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ Object.entries(cart).forEach(([k,v])=>{for(let i=0;i<v;i++)items.push({f:kf(k),c:kv(k).c,im:kv(k).img})});
+ const n=items.length,cx=125,base=300,top=95;let stemsS='',heads=[];
+ items.forEach((it,i)=>{const ang=(i/(n||1))*Math.PI*2+rnd()*.6;const ring=n<3?8:10+(i%3)*9+rnd()*6;const a=ang+r;
+  const x=cx+Math.sin(a)*ring*2.2,z=Math.cos(a),y=top+20+(i%3)*14 - z*10 + rnd()*8 - (ring<14?10:0);heads.push({...it,x,y,z,s:(it.f.type==='reno'?1.15:1)*(0.9+z*.12)})});
+ heads.sort((a,b)=>a.z-b.z);
+ heads.forEach(h=>{stemsS+=`<path d="M${h.x} ${h.y}Q${(h.x+cx)/2} ${(h.y+base)/2+20} ${cx+(h.x-cx)*.08} ${base+30}" stroke="#6f7f4a" stroke-width="2.4" fill="none" opacity="${.7+h.z*.3}"/>`});
+ const leaves=n?`<path d="M${cx} 230C${cx-40} 210 ${cx-60} 180 ${cx-50} 150C${cx-30} 175 ${cx-10} 200 ${cx} 230Z" fill="#7b8a52"/><path d="M${cx} 230C${cx+40} 210 ${cx+55} 185 ${cx+60} 160C${cx+35} 178 ${cx+12} 205 ${cx} 230Z" fill="#8c9a5e"/>`:'';
+ const tie=n?`<g transform="translate(${cx} ${base-34})"><path d="M-46-9c22 13 70 13 92 0l-6 20c-24 10-56 10-80 0z" fill="#f4ecd9" stroke="#d8ccb0"/><path d="M-43-4c22 11 64 11 86 0" stroke="#e7dcc2" fill="none"/><path d="M-2 4c-5 10-11 21-15 29l7-3 4 6c3-10 6-21 8-31zM2 4c5 10 11 21 15 29l-7-3-4 6c-3-10-6-21-8-31z" fill="#e3a0ab" stroke="#c98d98" stroke-width=".8"/><path d="M0 3c-9-13-31-18-33-6-2 10 21 12 33 6z" fill="#E9AEB8" stroke="#c98d98" stroke-width=".8"/><path d="M0 3c9-13 31-18 33-6 2 10-21 12-33 6z" fill="#E9AEB8" stroke="#c98d98" stroke-width=".8"/><path d="M-6 2c-8-6-16-8-22-6M6 2c8-6 16-8 22-6" stroke="#c98d98" stroke-width=".7" fill="none"/><ellipse cy="3" rx="5.5" ry="6" fill="#d9919d" stroke="#c07f8b" stroke-width=".8"/></g>`:'';
+ const empty=n||mini?'':`<text x="${cx}" y="170" text-anchor="middle" font-size="13" fill="#5b5d55">Touche une fleur →</text>`;
+ return `<svg viewBox="${mini?'40 40 170 300':'0 0 250 340'}">${stemsS}${leaves}${heads.map(h=>`<g transform="translate(${h.x} ${h.y})" opacity="${.85+h.z*.15}">${flowerSVG2(T10[h.f.id]||h.f.type,h.c,h.s*1.7)}</g>`).join('')}${tie}${empty}</svg>`}
+function drawBq(){$('#bq').innerHTML=bqMarkup(rot)}
+(()=>{let x0=null;const b=$('#bq');b.addEventListener('pointerdown',e=>{x0=e.clientX;b.setPointerCapture(e.pointerId)});
+ b.addEventListener('pointermove',e=>{if(x0==null)return;rot+=(e.clientX-x0)/45;x0=e.clientX;drawBq()});b.addEventListener('pointerup',()=>x0=null)})();
+
+// ---------- marchés ----------
+const SAGES=['#e3e7da','#d6dcca','#c5ccb6','#b0ba9f'];
+function agenda(){const m=MK.find(x=>x.id===mk);
+ $('#mini').innerHTML=MK.map((x,i)=>`<button data-mm="${x.id}" style="background:${SAGES[i]}"><small>${x.day} ${x.d} juin</small><b>${x.town}</b><small>${x.hrs}</small></button>`).join('');
+ $('#agenda').innerHTML=MK.map(x=>`<button class="agr" data-mm="${x.id}"><span class="dd">${x.day.slice(0,3)}.<b>${x.d}</b></span><span class="mm"><b>${x.town}</b><small>${x.place}</small></span><span class="hh">${x.hrs}</span><span class="ar">→</span></button>`).join('');
+ const WD=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];$('#week').innerHTML=WD.map((w,i)=>{const d=7+i,m=MK.find(x=>x.d===d);return `<button class="${m?'mk':'off'}" ${m?`data-mm="${m.id}"`:'disabled'}>${w}<b>${d}</b></button>`}).join('');
+ $('#chips').innerHTML=MK.map(x=>`<button data-m="${x.id}" class="${x.id===mk?'on':''}">${x.town}</button>`).join('');
+ $('#mkTitle').textContent=m.town;$('#mkPlace').textContent=m.place;$('#mkStand').textContent=m.stand;$('#mkDay').textContent=mkDay(m);$('#mkHrs').textContent=m.hrs;const mi=$('#mkImg');if(!mi.src.includes(m.img)){mi.style.opacity=0;mi.onload=()=>mi.style.opacity=1;mi.src='img/'+m.img+'.webp'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mm]');if(b){mk=b.dataset.mm;agenda();go('reception',1)}});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mk=b.dataset.m;agenda()}});
+$('#retirerIci').onclick=()=>{mode='marche';day=mkDay(MK.find(x=>x.id===mk));modes();
+ if(!nItems()){toast('C’est noté : choisis maintenant tes fleurs');goTab('boutique',1);return}go('reception',2)};
+
+// ---------- réception ----------
+function modes(){
+ $('#modes').innerHTML=MODES.map(o=>`<button class="mode ${o.id===mode?'on':''}" data-o="${o.id}">${o.ic}<div class="n">${o.n}<small>${o.id==='livraison'?'De 15 h à 18 h · 30 km max · de 5 à 15 €':o.id==='poste'?'Partout en France · expédié sous 3 jours max · 9,90 €':o.id==='marche'?'Au stand, le jour du marché · Gratuit':'Lourdes · l’après-midi, dès 15 h · Gratuit'}</small></div><span class="r"></span></button>`).join('');
+ $('#mkPick').style.display=mode==='marche'?'':'none';
+ $('#mchips').innerHTML=MK.map(x=>`<button data-k="${x.id}" class="${x.id===mk?'on':''}">${x.town}<br><small style="opacity:.7">le ${x.day.toLowerCase()}</small></button>`).join('');
+ 
+ MODES.find(x=>x.id==='livraison').fee=ZONES[zone][1];$('#zoneBox').style.display=mode==='livraison'?'':'none';$('#adrBox').style.display=mode==='livraison'||mode==='poste'?'':'none';
+ $('#adrNote').textContent=mode==='poste'?'Mimi prépare ton colis dans une boîte d’envoi et l’expédie sous 3 jours maximum. À qui l’envoyer ?':'À qui livrer ?';$('#toCal').firstElementChild.textContent=mode==='poste'?'Vérifier la commande':'Choisir le jour';
+ if(mode==='poste'&&!Object.keys(extras).some(k=>k.startsWith('boite-envoi'))){extras['boite-envoi']=1;syncAll();toast('Boîte d’envoi ajoutée à ta commande')}$('#zones').innerHTML=ZONES.map((z,i)=>`<button class="${i===zone?'on':''}" data-z="${i}">${z[0]}<br><small style="opacity:.7">${z[1]} €</small></button>`).join('');
+ SLOTS=mode==='marche'?SLOTS_M:mode==='livraison'?SLOTS_L:SLOTS_A;if(!SLOTS.includes(slot))slot='';recap()}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b){mode=b.dataset.o;modes();if(mode==='poste'||mode==='livraison')setTimeout(()=>$('#adrBox').scrollIntoView({behavior:'smooth',block:'start'}),60)}});
+$('#mchips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){mk=b.dataset.k;day=mkDay(MK.find(x=>x.id===mk));agenda();modes()}});
+$('#zones').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){zone=+b.dataset.z;modes()}});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){slot=b.dataset.s;drawCal();recap()}});
+$('#calD').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(b&&!b.disabled){selD=new Date(calY,calMo,+b.dataset.cd);day=dStr(selD);drawCal();recap();setTimeout(()=>{const hb=$('#hBox');hb.scrollIntoView({behavior:'smooth',block:'center'})},60)}});
+$('#calPrev').onclick=()=>{if(--calMo<0){calMo=11;calY--}drawCal()};$('#calNext').onclick=()=>{if(++calMo>11){calMo=0;calY++}drawCal()};
+const AF=['aPre','aNom','aRue','aCp','aVil','aTel'];
+function adrOk(){const miss=AF.filter(i=>!$('#'+i).value.trim());AF.forEach(i=>$('#'+i).classList.toggle('bad',miss.includes(i)));return !miss.length}
+function adrStr(){const v=i=>$('#'+i).value.trim();return [v('aPre')+' '+v('aNom'),v('aRue')+(v('aCmp')?', '+v('aCmp'):''),v('aCp')+' '+v('aVil'),v('aTel')].filter(x=>x.trim()).join(' · ')}
+$('#toCal').onclick=()=>{if((mode==='poste'||mode==='livraison')&&!adrOk()){toast('Remplis les cases de l’adresse');return}
+ if(mode==='poste'){day='Expédié sous 3 jours maximum';slot='';selD=new Date();recap();go('reception',4);return}calInit();go('reception',3)};
+$('#toCheck').onclick=()=>{if(!selD){toast('Choisis un jour');return}if(!slot&&mode!=='poste'){toast('Choisis une heure');return}if(mode==='livraison'&&!adrOk()){toast('Ajoute ton adresse à l’étape d’avant');return}recap();go('reception',4)};
+function recap(){const o=MODES.find(x=>x.id===mode),m=MK.find(x=>x.id===mk);
+ $('#vLines').innerHTML=lineSummary().map(([l,p])=>`<div class="sum bd"><span>${l}</span><b>${eur(p)}</b></div>`).join('');
+ $('#vMode').textContent=o.n;$('#vModeP').textContent=eur(o.fee);
+ const adr=adrStr();const where=mode==='marche'?m.town+' · '+m.stand:mode==='atelier'?'Atelier · Lourdes':mode==='poste'?'Colis · '+(adr||'ton adresse'):'Livraison · '+(adr||'ton adresse')+' · '+ZONES[zone][0];
+ $('#vWhen').innerHTML=(mode==='poste'?'Expédié sous 3 jours maximum':day+' · '+slot.replace('h',' h ').trim())+'<small>'+where+'</small>';$('#vTot').textContent=eur(subtotal()+o.fee)}
+$('#confirm').onclick=()=>{if(!nItems()){toast('Ton panier est vide');return}
+ const o=MODES.find(x=>x.id===mode);const no=ORDS[0].no+1;const tot=subtotal()+o.fee;
+ ORDS.unshift({no,tot,mode:o.n,s:0,it:orderItems(),det:lineSummary().map(x=>x[0]).join(' · ')+' · '+day+', '+slot+' · '+$('#paySel').value+($('#mot').value?' · petit mot : « '+$('#mot').value+' »':'')});
+ if(myOrder)HIST.unshift({no:myOrder.no,d:'Juin',l:'Commande précédente',t:myOrder.tot});
+ myOrder={no,mode,when:day+' · '+slot,tot};suS=0;cart={};loose={};bdj=0;extras={};$('#mot').value='';syncAll();ords();
+ toast('Commande nº '+no+' confirmée');stack=['espace:1'];go('suivi',1)};
+
+// ---------- suivi + mon espace ----------
+let suS=0;
+const X3='.p'+'ng';
+function stepsOf(o){const r=o.mode==='marche'||o.mode==='atelier';return [{t:'En préparation',h:'À l’atelier',d:'Mimi coupe les tiges, assemble les fleurs et noue le ruban.',img:'3d-prep'},
+  r?{t:'Prête',h:'Ton bouquet t’attend',d:'Il est prêt au stand, au créneau choisi. Tu règles sur place, par carte ou en espèces.',img:'3d-pret'}:{t:'En route',h:'En chemin vers toi',d:'Ton bouquet est en route. Tu règles à la livraison.',img:'3d-route'},
+  {t:r?'Retirée':'Livrée',h:'Bonne réception !',d:'Le bouquet a été remis en main propre. Pense à recouper les tiges en arrivant.',img:'3d-livre'}]}
+function suivi(){const o=myOrder;const S=stepsOf(o)[suS],r=o.mode==='marche'||o.mode==='atelier';
+ $$('.ordno').forEach(e=>e.textContent='Commande nº '+o.no);
+ $('#suT').textContent=S.t;$('#suH').textContent=S.h;$('#suD').textContent=S.d;$('#suStep').textContent='ÉTAPE 0'+(suS+1)+' / 03';
+ $('#suL2').textContent=r?'Prête':'En route';$('#suL3').textContent=r?'Retirée':'Livrée';
+ $('#s3d').classList.toggle('go',/route/.test(S.img));const EX=S.img.startsWith('3d-')?X3:'.webp';const im=$('#suImg');if(!im.src.endsWith(S.img+EX)){im.style.opacity=0;setTimeout(()=>{im.src='img/'+S.img+EX;im.style.opacity=1},150)}
+ $$('#prog button').forEach((b,i)=>b.classList.toggle('on',i<=suS));
+ $('#suInfo').textContent=o.when+' · '+MODES.find(x=>x.id===o.mode).n+'. Mimi met à jour l’étape depuis son espace.'}
+$('#prog').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){suS=+b.dataset.s;suivi()}});
+function espace(){$('#espDot').classList.remove('on');acct();myDem();
+ $('#accN').style.display=notifs.length?'':'none';$('#notifs').innerHTML=notifs.length?''+notifs.map(n=>`<button class="notif ${n.nw?'new':''}" ${n.id?`data-fiche="${n.id}"`:''}><i>${BELL}</i><span><b>${n.t}</b><small>${n.d}</small></span></button>`).join(''):'';
+ notifs.forEach(n=>n.nw=false);
+ const S=stepsOf(myOrder);
+ $('#curOrd').innerHTML=`<button class="ocard" data-go="suivi:1"><div class="row"><b>Nº ${myOrder.no} · ${S[suS].t}</b><span>→</span></div><div class="prog">${[0,1,2].map(i=>`<i class="${i<=suS?'on':''}"></i>`).join('')}</div><small style="color:var(--ink2);font-size:12.5px">${myOrder.when} · ${eur(myOrder.tot)}</small></button>`;
+ const fv=[...likes].map(byId);
+ $('#favs').innerHTML=fv.length?fv.map(f=>`<div class="card ${f.on?'':'off'}">${f.on?'':'<span class="tag">Pas cette semaine</span>'}<button class="ph" ${f.on?`data-fiche="${f.id}"`:''} style="width:100%"><img src="img/${f.img}.webp" alt=""></button>${likeBtn(f.id)}<span class="nm">${f.name}<small>${f.on?eur(f.price)+' la tige':'On te prévient à son retour'}</small></span></div>`).join(''):'<p class="hint">Aucune fleur pour l’instant.</p>';
+ $('#hist').innerHTML=HIST.map(h=>`<div class="hist"><span>Nº ${h.no} · ${h.l}<small>${h.d}</small></span><b style="font-weight:400">${eur(h.t)}</b></div>`).join('')}
+
+// ---------- espace Mimi ----------
+function accDraw(){const res=acc.sales-acc.ach-acc.per-acc.fra;$('#kSales').textContent=acc.sales+' €';$('#kAch').textContent=acc.ach+' €';$('#kPer').textContent=acc.per+' €';$('#kFra').textContent=acc.fra+' €';$('#kRes').textContent=res+' €';$('#kMarge').textContent='Marge estimée · '+Math.round(res/acc.sales*100)+' %'}
+$('#bars').innerHTML=[30,52,46,92,72,104,80,46,100,94,62,112].map(h=>`<i style="height:${h}px"></i>`).join('');
+$('#addExp').onclick=()=>{$('#expForm').classList.toggle('on');$('#expAmt').focus()};
+$('#expOk').onclick=()=>{const v=Math.round(+$('#expAmt').value||0);if(!v)return;acc[$('#expType').value]+=v;$('#expAmt').value='';$('#expForm').classList.remove('on');accDraw();toast('Dépense ajoutée')};
+let TG=[{d:'2027-06-09',n:3,p:5,s:15,c:'Roses et lisianthus de la semaine'}];
+function tgDraw(){const tot=TG.reduce((a,t)=>a+t.n*t.p,0),nb=TG.reduce((a,t)=>a+t.n,0);$('#tgSum').textContent=pl(nb,'panier')+' · '+eur(tot)+' ce mois';
+ $('#tgList').innerHTML=TG.map(t=>`<div class="sum bd"><span>${fdate(t.d)} · ${pl(t.n,'panier')}<small>${t.c||'Panier surprise'} · ${t.s} tiges</small></span><b>${eur(t.n*t.p)}</b></div>`).join('')}
+$('#tgAdd').onclick=()=>{$('#tgForm').classList.toggle('on');if(!$('#tgDate').value)$('#tgDate').value=new Date().toISOString().slice(0,10)};
+$('#tgOk').onclick=()=>{const t={d:$('#tgDate').value||new Date().toISOString().slice(0,10),n:+$('#tgN').value||1,p:+$('#tgP').value||0,s:+$('#tgS').value||0,c:$('#tgC').value.trim()};
+ TG.unshift(t);acc.sales+=Math.round(t.n*t.p);accDraw();tgDraw();$('#tgForm').classList.remove('on');$('#tgC').value='';toast('Vente Too Good To Go ajoutée')};
+function ords(){$('#ords').innerHTML=ORDS.map((o,i)=>`<div class="ord" data-i="${i}"><div class="row"><b>№ ${o.no}</b><strong>${eur(o.tot)}</strong></div><p>${o.mode}</p><p class="okind">${(o.it||[]).map(x=>x.k).join(' + ')}</p><div class="row"><button class="st s${o.s}" data-st="${i}">${o.mode==='Livraison à domicile'&&o.s===1?'En livraison':ST[o.s]} →</button><button class="det" data-det="${i}">Détails →</button></div><div class="ordd">${itHTML(o)}<p style="margin:8px 0 0">${o.det}</p></div></div>`).join('')}
+$('#ords').addEventListener('click',e=>{const s=e.target.closest('[data-st]');if(s){const o=ORDS[s.dataset.st];o.s=(o.s+1)%3;if(o.s===2){acc.sales+=o.tot;accDraw()}if(myOrder&&o.no===myOrder.no){suS=o.s;notify('Commande nº '+o.no+' : '+stepsOf(myOrder)[o.s].t.toLowerCase(),stepsOf(myOrder)[o.s].d)}ords();return}
+ const d=e.target.closest('[data-det]');if(d)d.closest('.ord').classList.toggle('open')});
+function fls(){const eb=$('#editBox');$('#fls').parentNode.appendChild(eb);$('#fls').innerHTML=F.map(f=>`<div class="fl ${f.id===edit?'sel':''}"><button data-e="${f.id}" style="display:flex;align-items:center;gap:10px;flex:1;text-align:left"><img src="img/${f.img}.webp" alt=""><div class="n">${f.name}<small>${f.stock} tiges · ${eur(f.price)} · ${f.v.filter(v=>v.ok).length}/${f.v.length} couleurs</small></div></button><button class="on-l ${f.on?'':'off'}" data-on="${f.id}">${f.on?'Disponible':'Indisponible'}</button></div>`).join('');
+ const sr=$('#fls .fl.sel');if(sr)sr.after(eb);const f=byId(edit);$('#eName').textContent=f.name;$('#eStock').value=f.stock;$('#ePrice').value=f.price;$('#eOn').classList.toggle('on',f.on);
+ $('#eCols').innerHTML=f.v.map((v,i)=>`<button data-vt="${i}" class="${v.ok?'':'off'}"><i style="background:${v.c}"></i>${v.n}</button>`).join('')}
+let dCat=0;const DC=[['Fleurs',0],['Bouquets et compos',1],['Plantes',4],['Séchées',3],['Accessoires',2]];
+function dcats(){$('#dCats').innerHTML=DC.map(([n],i)=>`<button class="${i===dCat?'on':''}" data-dc="${i}">${n}</button>`).join('');const fl=dCat===0;
+ $('#fls').style.display=fl?'':'none';$('#editBox').style.display=fl?'':'none';$('#pls').style.display=fl?'none':'';
+ $('#dSub').textContent=fl?'Touche une fleur pour modifier son stock, son prix et ses couleurs.':'Touche « Disponible » pour retirer un article de la boutique. Le stock et le prix se changent directement.';
+ if(fl)fls();else pls()}
+function pls(){const c=DC[dCat][1];$('#pls').innerHTML=PROD.filter(p=>p.cat===c).map(p=>`<div class="fl ${p.off?'dim':''}"><img src="img/${p.pp||p.ph?'tp-'+p.img:p.img}.webp" alt=""><div class="n">${p.name}<small><input class="pin" data-pp="${p.id}" type="number" min="0" step="0.5" value="${p.price}"> € · stock <input class="pin" data-ps="${p.id}" type="number" min="0" value="${p.stock??3}"></small></div><button class="on-l ${p.off?'off':''}" data-pon="${p.id}">${p.off?'Indisponible':'Disponible'}</button></div>`).join('')}
+$('#dCats').addEventListener('click',e=>{const b=e.target.closest('[data-dc]');if(b){dCat=+b.dataset.dc;dcats()}});
+$('#pls').addEventListener('click',e=>{const b=e.target.closest('[data-pon]');if(!b)return;const p=byP(b.dataset.pon);p.off=!p.off;pls();drawCat(catI);toast(p.name+(p.off?' retiré de la boutique':' de nouveau en boutique'))});
+$('#pls').addEventListener('change',e=>{const i=e.target;if(i.dataset.pp){byP(i.dataset.pp).price=+i.value||0;drawCat(catI)}if(i.dataset.ps){const p=byP(i.dataset.ps);p.stock=+i.value||0;if(!p.stock&&!p.off){p.off=true;pls();drawCat(catI)}}});
+function setOn(f,on){const was=f.on;f.on=on;if(!F.some(x=>x.on))f.on=true;if(f.on&&!was){if(f.stock<=0)f.stock=20;if(likes.has(f.id))notify((f.name==='Mimosa'?'Le mimosa est':f.name+' :')+' de retour !','Ta fleur préférée est revenue cette semaine chez Mimi.',f.id)}
+ refreshClient();fls();toast(f.name+(f.on?' disponible':' indisponible')+' côté client')}
+function refreshClient(){news();drawCat(catI);syncSel();hots()}
+$('#fls').addEventListener('click',e=>{const o=e.target.closest('[data-on]');if(o){const f=byId(o.dataset.on);setOn(f,!f.on);return}
+ const b=e.target.closest('[data-e]');if(b){edit=b.dataset.e;fls();$('#editBox').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('#eOn').onclick=()=>{const f=byId(edit);setOn(f,!f.on)};
+$('#eCols').addEventListener('click',e=>{const b=e.target.closest('[data-vt]');if(!b)return;const f=byId(edit),v=f.v[+b.dataset.vt];
+ if(v.ok&&f.v.filter(x=>x.ok).length===1){toast('Garde au moins une couleur, ou rends la fleur indisponible');return}
+ v.ok=v.ok?0:1;if(v.ok&&likes.has(f.id)&&f.on)notify(f.name+' '+v.n.toLowerCase()+' est de retour !','Cette couleur est de nouveau disponible.',f.id);
+ Object.keys(cart).forEach(k=>{if(!kv(k).ok)delete cart[k]});fls();syncAll();refreshClient();if(cur==='boutique:3')drawFiche();toast(f.name+' '+v.n.toLowerCase()+(v.ok?' disponible':' indisponible'))});
+$('#eSave').onclick=()=>{const f=byId(edit);f.stock=Math.max(0,Math.round(+$('#eStock').value||0));f.price=Math.max(0,+$('#ePrice').value||0);fls();syncAll();refreshClient();toast(f.name+' enregistrée')};
+
+// ---------- init ----------
+news();hots();agenda();modes();syncAll();accDraw();ords();dcats();tgDraw();drawCat(0);drawFiche();
+// ---------- compte ----------
+var user=null;
+var GSVG='<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function acct(){$('#acct').innerHTML=user?`<div class="hello"><i>${user.name[0].toUpperCase()}</i><span>Bonjour ${user.name}<small>${user.email} · ${user.via}</small></span><button id="logout">Se déconnecter</button></div>`
+ :`<div class="login"><b>Crée ton compte</b><p>Pour retrouver tes commandes, tes fleurs préférées et être prévenue quand elles reviennent.</p><button class="gbtn" id="gLogin">${GSVG}Continuer avec Google</button><button class="ebtn" id="eLogin">Créer un compte avec mon e-mail</button><p style="margin:10px 0 0;font-size:12px;text-align:center">Déjà un compte ? <u id="eLogin2">Se connecter</u></p></div>`}
+function signForm(isNew){openSheet(isNew?'Nouveau compte':'Connexion',isNew?'Créer mon compte':'Me connecter',`<div class="frm" style="margin-top:6px">${isNew?'<label>Prénom<input id="sNom" placeholder="Ton prénom"></label>':''}<label>E-mail<input id="sMail" type="email" placeholder="toi@exemple.fr"></label><label>Mot de passe<input id="sPw" type="password" placeholder="••••••••"></label></div><button class="ebtn" id="sOk">${isNew?'Créer mon compte':'Me connecter'}</button>`)}
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('#gLogin')){user={name:'Camille',email:'camille@gmail.com',via:'compte Google'};acct();toast('Connectée avec Google');return}
+ if(t.closest('#eLogin')){signForm(true);return}
+ if(t.closest('#eLogin2')){signForm(false);return}
+ if(t.closest('#logout')){user=null;acct();toast('Déconnectée');return}
+ if(t.closest('#sOk')){const m=($('#sMail').value||'').trim();if(!/.+@.+\..+/.test(m)){toast('Entre ton e-mail');return}const n=$('#sNom')?$('#sNom').value.trim():'';user={name:n||m.split('@')[0],email:m,via:'e-mail'};closeSheet();acct();toast('Bienvenue '+user.name+' !')}});
+
+// ---------- sur mesure ----------
+const MTYPES=[['deuil','Deuil'],['anniv','Anniversaire'],['naissance','Naissance'],['bapteme','Baptême'],['fetemeres','Fête des mères'],['valentin','Saint-Valentin'],['fete','Fête ou réception'],['entreprise','Entreprise'],['autre','Autre']];
+const BUDW=['Moins de 500 €','500 – 1 000 €','1 000 – 2 000 €','2 000 – 3 500 €','Plus de 3 500 €','Je ne sais pas encore'],BUDO=['Moins de 40 €','40 – 80 €','80 – 150 €','150 – 300 €','Plus de 300 €','Je ne sais pas encore'];
+const WED=['Bouquet de mariée','Boutonnières','Centres de table','Arche','Église ou mairie','Voiture','Accessoires cheveux'];
+const MTX={mariage:['Mariages','Bouquet de mariée, boutonnières, décor de table, arche… Raconte ton mariage, Mimi te prépare un devis sous 48 h.','mesure-mariage'],
+ deuil:['Hommage','Couronnes, gerbes, coussins ou bouquets sobres. Mimi s’occupe de tout avec douceur et peut livrer.','mesure-hommage'],
+ autre:['Occasions spéciales','Anniversaire, naissance, fête, entreprise… Mimi crée pour tous tes moments. Décris ton idée, elle te répond avec un devis.','mesure-anniv']};
+const MIMG=new Set(['anniv','naissance','bapteme','fetemeres','valentin','fete','entreprise','autre']);var mType='mariage',wedSel=new Set(['Bouquet de mariée']);var DEM=[{no:'D-12',type:'Mariage',nom:'Léa',date:'2027-07-03',bud:'800 – 1 500 €',desc:'Mariage champêtre, tons blanc et vert, 80 invités.',st:0,dev:null,mine:false}];
+function mesure(t){mType=t==='autre'?'anniv':t;$('#mBud').innerHTML=(mType==='mariage'?BUDW:BUDO).map((b,i)=>`<option ${i===2?'selected':''}>${b}</option>`).join('');drawMes()}
+function drawMes(){$('#mesure').classList.toggle('wed',mType==='mariage');$('#mesure').classList.toggle('occ',mType!=='mariage');if(!$('#mBud').options.length)$('#mBud').innerHTML=(mType==='mariage'?BUDW:BUDO).map((b,i)=>`<option ${i===2?'selected':''}>${b}</option>`).join('');const k=mType==='mariage'?'mariage':mType==='deuil'?'deuil':'autre';const X=MTX[k].slice();X[2]=mType==='mariage'?'mesure-mariage':mType==='deuil'?'mesure-hommage':MIMG.has(mType)?'mesure-'+mType:'mesure-anniv';
+ $('#mesT').textContent=X[0];$('#mesK').textContent=mType==='mariage'?'Mariages':'Sur devis';$('#mesS').textContent=X[1];const im=$('#mesImg');if(!im.src.includes(X[2])){im.style.opacity=0;im.onload=()=>im.style.opacity=1;im.src='img/'+X[2]+'.webp'}
+ $('#rubanL').style.display=mType==='entreprise'?'none':'';$('#mesTypes').innerHTML=MTYPES.map(([id,n])=>`<button data-mt="${id}" class="${id===mType?'on':''}">${n}</button>`).join('');
+ $('#wedOpt').classList.toggle('on',mType==='mariage');$('#wedOpt').innerHTML=WED.map(w=>`<button data-wo="${w}" class="${wedSel.has(w)?'on':''}">${w}</button>`).join('');
+ $('#mDesc').placeholder=mType==='deuil'?'Type de pièce, couleurs, message sur le ruban, lieu et heure de la cérémonie…':mType==='mariage'?'Ambiance, couleurs, fleurs aimées, nombre d’invités…':'Pour qui, quelles couleurs, quelles fleurs, ce que tu imagines…'}
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-mes]')){mesure(b.dataset.mes);go('mesure',1);return}
+ if(b=t.closest('[data-mt]')){mType=b.dataset.mt;drawMes();return}
+ if(b=t.closest('[data-wo]')){const w=b.dataset.wo;wedSel.has(w)?wedSel.delete(w):wedSel.add(w);drawMes();return}});
+$('#mSend').onclick=()=>{const desc=$('#mDesc').value.trim(),tel=$('#mTel').value.trim();
+ if(!desc){toast('Décris ton projet en quelques mots');$('#mDesc').focus();return}if(!tel&&!user){toast('Laisse un téléphone ou un e-mail');$('#mTel').focus();return}
+ const tn=mType==='mariage'?'Mariage':MTYPES.find(x=>x[0]===mType)[1];const d={no:'D-'+(13+DEM.length),type:tn,nom:$('#mNom').value.trim()||(user?user.name:'Toi'),date:$('#mDate').value,bud:$('#mBud').value,lieu:$('#mLieu').value.trim(),desc:(mType==='mariage'&&wedSel.size?[...wedSel].join(', ')+'. ':'')+(mType==='mariage'&&$('#mInv').value?$('#mInv').value+' invités. ':'')+(mType!=='mariage'&&$('#mRub').value.trim()?'Message : « '+$('#mRub').value.trim()+' ». ':'')+desc,st:0,dev:null,mine:true};
+ DEM.unshift(d);$('#mDesc').value='';toast('Demande envoyée · réponse sous 48 h');goTab('espace',1)};
+function fdate(s){return s?new Date(s+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'date à définir'}
+var DST=['Devis en préparation','Devis envoyé','Devis accepté'];
+function myDem(){const m=DEM.filter(d=>d.mine);$('#accD').style.display=m.length?'':'none';$('#myDem').innerHTML=m.length?''+m.map(d=>`<div class="dem"><div class="row"><b>${d.type} · ${fdate(d.date)}</b><span class="stt ${d.st===1?'q':d.st===2?'ok':''}">${DST[d.st]}</span></div><p>${d.desc}</p>${d.st===1?`<div class="acts"><span style="flex:1">Devis de Mimi : <b>${eur(d.dev)}</b></span><button data-acc="${d.no}">Accepter</button></div>`:''}</div>`).join(''):''}
+function mDem(){$('#mDem').innerHTML=DEM.map(d=>`<div class="dem"><div class="row"><b>${d.no} · ${d.type}</b><span class="stt ${d.st===1?'q':d.st===2?'ok':''}">${DST[d.st]}</span></div><p>${d.nom} · ${fdate(d.date)}${d.lieu?' · '+d.lieu:''} · budget ${d.bud}<br>${d.desc}</p>${d.st===0?`<div class="acts"><input type="number" min="0" placeholder="Montant du devis €" data-dv="${d.no}"><button data-sdv="${d.no}">Envoyer</button></div>`:d.st===1?`<p style="margin:0">Devis envoyé : ${eur(d.dev)} · en attente du client</p>`:`<p style="margin:0">Accepté : ${eur(d.dev)}</p>`}</div>`).join('')}
+document.addEventListener('click',e=>{let b;
+ if(b=e.target.closest('[data-sdv]')){const d=DEM.find(x=>x.no===b.dataset.sdv),v=+$(`[data-dv="${d.no}"]`).value;if(!v){toast('Indique le montant');return}d.dev=v;d.st=1;mDem();toast('Devis envoyé à '+d.nom);if(d.mine)notify('Ton devis est prêt : '+eur(v),d.type+' · '+fdate(d.date));return}
+ if(b=e.target.closest('[data-acc]')){const d=DEM.find(x=>x.no===b.dataset.acc);d.st=2;myDem();mDem();toast('Devis accepté, Mimi te recontacte')}});
+// préchargement léger des photos
+(window.requestIdleCallback||setTimeout)(()=>{F.forEach(f=>f.v.forEach(v=>{const i=new Image();i.src='img/'+v.img+'.webp'}))},{timeout:2500});
+
+(()=>{const h=location.hash.slice(1).split('-');const t=h[0]||'boutique',p=+h[1]||1;stack=['boutique:1'];render('boutique',1);
+ if(t==='gestion'){setRole('mimi');if(p>1)goTab('gestion',p)}
+ else if(t!=='boutique'||p!==1){if(t==='boutique'&&p===3)openFiche(h[2]||'pavot');else if(t==='boutique'&&p===4)openCat(+h[2]||0);else go(t,p)}
+ $$('.scr').forEach(x=>x.classList.remove('in-f','in-b'))})();fit();
+</script>
+<script>
+addEventListener('load',()=>setTimeout(()=>{const q=[];try{F.forEach(f=>f.v.forEach(v=>q.push('img/'+v.img+'.webp')));PROD.forEach(p=>q.push('img/'+(p.pp?'pp-'+p.img:p.img)+'.webp'))}catch(e){}
+ let i=0;const nx=()=>{if(i>=q.length)return;const im=new Image();im.decoding='async';im.onload=im.onerror=nx;im.src=q[i++]};for(let k=0;k<3;k++)nx()},1500));
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
